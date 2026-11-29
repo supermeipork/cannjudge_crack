@@ -66,7 +66,8 @@
 │   ├── 05-scoring-and-quota.md   # 平台计分公式与配额机制
 │   ├── 06-next-steps.md          # 下一步可执行方案
 │   ├── 07-hardware.md            # 评测机硬件规格（910B4 / 32GiB HBM / 168MiB L2 实测）
-│   └── 08-leaks-and-rankings.md  # 十题官方落点、公开泄露源、四队逐题排名
+│   ├── 08-leaks-and-rankings.md  # 十题官方落点、公开泄露源、四队逐题排名
+│   └── 09-environment.md         # ★ 评测环境完整画像（硬件/镜像/CANN版本/隔离/探测方法）
 ├── tools/
 │   ├── captcha_solver.py         # 图形验证码求解（明文 SVG）
 │   ├── password_reset_chain.py   # 密码重置完整闭环

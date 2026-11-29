@@ -1,5 +1,7 @@
 # 07 · 评测机硬件规格（实测）
 
+> 完整环境画像（含 CANN 版本、隔离边界、探测方法）见 [09-environment.md](09-environment.md)。
+
 采集方式：通过 `op_host` 侧探针在**可见批次容器内**读取 `/proc`、`/etc/os-release`、`platform_config/*.ini`，
 以异常消息回带。两发提交完成，全部为容器内可见文件的只读操作。
 
