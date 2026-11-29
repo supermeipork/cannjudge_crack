@@ -35,6 +35,8 @@
 
 **10/10 全部有官方完整实现**（`op_host` + `op_kernel` + `tests/st` 含测试 CSV）。
 
+**CANN 版本**：10 题的 `cann_version` 字段全部是 **9.1.0**（API 直接可查，无需提交），详见 [07-hardware.md](07-hardware.md)。
+
 ## 3. 公开泄露源清单
 
 | 仓库 | 内容 | 覆盖 | 备注 |

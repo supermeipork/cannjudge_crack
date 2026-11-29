@@ -67,18 +67,44 @@ INFOFILE    = Install_Path=/home/judge/Ascend;Toolkit_InstallPath=/home/judge/As
 
 ⇒ **本题（2323）编译与运行都是 CANN 9.1.0**，runner 进程与 kernel 进程环境变量一致。
 
-### 但平台不是统一版本
+### ICT 竞赛 10 题：全部 9.1.0（API 直接可查）
+
+题目文档里带 `cann_version` 字段，无需发提交即可确认：
+
+| 题目 | ID | `cann_version` |
+|---|---|---|
+| ConcatD | 2322 | **9.1.0** |
+| ConfusionTransposeD | 2323 | **9.1.0** |
+| CTCLossV2 | 2325 | **9.1.0** |
+| LayerNormV3 | 2326 | **9.1.0** |
+| MultilabelMarginLoss | 2327 | **9.1.0** |
+| PadV3Grad | 2328 | **9.1.0** |
+| PReluGradUpdate | 2329 | **9.1.0** |
+| QuantUpdateScatter | 2330 | **9.1.0** |
+| StridedSliceGrad | 2331 | **9.1.0** |
+| SyncBatchNormGatherStats | 2332 | **9.1.0** |
+
+10 题同属 contest `6a9e2d04bf41025d60f21804`，`cann_version` **无一例外都是 9.1.0**。
+
+查询方式：
+
+```bash
+curl -s https://cannjudge.cn/api/problems/6ad9878b3ff2fef7e8fe31c1 | jq -r .cann_version
+# → 9.1.0
+```
+
+### 但平台其他赛题会不同
 
 三份容器 mountinfo 快照对比：
 
 | 容器 | 提交号 | 题目 | 挂载的 CANN |
 |---|---|---|---|
-| `v4p0` | 1606271 | **2323** | **cann-9.1.0**（单独 ro bind） |
-| `v4p1` | 1606376 | **2323** | `/home/judge/Ascend` 整目录（含 9.1.0 + 9.0.0） |
-| `vec2` | 1606659 | **2524** | **cann-9.0.0**（单独 ro bind） |
+| `v4p0` | 1606271 | **2323**（ICT） | **cann-9.1.0**（单独 ro bind） |
+| `v4p1` | 1606376 | **2323**（ICT） | `/home/judge/Ascend` 整目录（含 9.1.0 + 9.0.0） |
+| `vec2` | 1606659 | **2524**（非 ICT） | **cann-9.0.0**（单独 ro bind） |
 
 `/home/judge/Ascend/` 下同时存在 `cann-9.0.0` 与 `cann-9.1.0` 两个目录，2524 题绑定的是旧版 9.0.0。
-⇒ **版本按题（或按 problem revision）配置，不是全站统一。**
+⇒ **版本是按题目配置的，ICT 10 题统一 9.1.0，其他赛题可能是 9.0.0。**
 
 基础镜像操作系统：**Ubuntu 22.04.4 LTS**。
 
