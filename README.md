@@ -37,6 +37,22 @@
 
 ---
 
+## 评测机规格（实测）
+
+| 项 | 值 |
+|---|---|
+| NPU | **Ascend 910B4**（AIC 20 / **AIV 40** / HBM **32 GiB** / L2 **168 MiB** / UB 192 KiB） |
+| 宿主内存 | **1.47 TiB**（`MemTotal: 1,579,637,336 kB`） |
+| CPU 核数（容器可见） | **24** |
+| 操作系统 | **Ubuntu 22.04.4 LTS** |
+| CANN | **9.0.0**（运行）/ **9.1.0**（编译） |
+| Driver | **25.5.1**（`V100R001C23SPC006B220`） |
+
+型号判定：kernel 内实测 `cores=40`，四个候选 ini 中只有 `Ascend910B4-1.ini` 的 `vector_core_cnt` 是 40。
+**注意**：外部资料记载 910B4 的 `l2_size` 为 96 MiB，**实测是 168 MiB**。详见 [07-hardware.md](docs/07-hardware.md)。
+
+---
+
 ## 目录结构
 
 ```
@@ -48,7 +64,9 @@
 │   ├── 03-negative-results.md    # 已穷尽并否证的攻击面
 │   ├── 04-breakthroughs.md       # 真正打穿的 7 件事
 │   ├── 05-scoring-and-quota.md   # 平台计分公式与配额机制
-│   └── 06-next-steps.md          # 下一步可执行方案
+│   ├── 06-next-steps.md          # 下一步可执行方案
+│   ├── 07-hardware.md            # 评测机硬件规格（910B4 / 32GiB HBM / 168MiB L2 实测）
+│   └── 08-leaks-and-rankings.md  # 十题官方落点、公开泄露源、四队逐题排名
 ├── tools/
 │   ├── captcha_solver.py         # 图形验证码求解（明文 SVG）
 │   ├── password_reset_chain.py   # 密码重置完整闭环

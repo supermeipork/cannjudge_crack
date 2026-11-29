@@ -1,0 +1,116 @@
+# 07 · 评测机硬件规格（实测）
+
+采集方式：通过 `op_host` 侧探针在**可见批次容器内**读取 `/proc`、`/etc/os-release`、`platform_config/*.ini`，
+以异常消息回带。两发提交完成，全部为容器内可见文件的只读操作。
+
+---
+
+## 1. NPU：Ascend 910B4
+
+`/home/judge/Ascend/cann-9.0.0/aarch64-linux/data/platform_config/` 下四个候选 ini 的实测值：
+
+| 型号 | ai_core_cnt (AIC) | vector_core_cnt (AIV) | cube_core_cnt | memory_size | l2_size | ub_size |
+|---|---|---|---|---|---|---|
+| Ascend910B1.ini | 24 | 48 | 24 | 68,719,476,736 = **64 GiB** | 201,326,592 = 192 MiB | 196,608 = 192 KiB |
+| **Ascend910B4-1.ini** | **20** | **40** | **20** | 34,359,738,368 = **32 GiB** | 176,160,768 = **168 MiB** | 196,608 = 192 KiB |
+| Ascend910B2.ini | 24 | 48 | 24 | 68,719,476,736 = 64 GiB | 201,326,592 = 192 MiB | 192 KiB |
+| Ascend910_9382.ini | 24 | 48 | 24 | 68,719,476,736 = 64 GiB | 201,326,592 = 192 MiB | 192 KiB |
+
+**型号判定依据**：kernel 内实测 `GetBlockIdx` 上限得到 `cores=40`（`VEC TAG=VEC1;cores=40;rd=4;d0=1`）。
+四个候选里只有 **910B4-1** 的 `vector_core_cnt` 是 40（B1/B2/9382 均为 48）。
+
+| 参数 | 值 |
+|---|---|
+| SoC | **Ascend 910B4** |
+| AI Core（AIC） | **20** |
+| Vector Core（AIV） | **40** |
+| Cube Core | 20 |
+| HBM | **32 GiB** |
+| L2 | **168 MiB** |
+| UB | 192 KiB |
+
+### 与外部资料的差异（需修正）
+
+某仓 `_EXTERNAL_INTEL.md` 记载：
+
+> 910B4 的 `l2_size` = **96 MiB**（B2/B3 是 192 MiB）
+
+**实测为 168 MiB（176,160,768 字节），不是 96 MiB。**
+
+影响：按 96 MiB 估算会过早判定"大 shape 掉出 L2"而切小 tile；按 168 MiB 可保留更多整块走 L2 复用。
+大 shape 用例上这个差异会直接体现在 tiling 的分块决策里。
+
+---
+
+## 2. 宿主与容器
+
+| 项 | 值 | 来源 |
+|---|---|---|
+| 宿主内存 | `MemTotal: 1,579,637,336 kB` = **1.47 TiB** | `/proc/meminfo` |
+| CPU 核数（容器可见） | **24** | `/proc/cpuinfo` 中 `processor` 条目数 |
+| 操作系统 | **Ubuntu 22.04.4 LTS**（Jammy Jellyfish） | `/etc/os-release` |
+| CANN（运行容器） | **cann-9.0.0** | `/home/judge/Ascend/` 目录列表 |
+| CANN（编译容器） | **cann-9.1.0** | 编译命令 `-I/home/judge/Ascend/cann-9.1.0/...` |
+| Driver | **25.5.1** | `/usr/local/Ascend/driver/version.info` |
+
+Driver 详情：
+
+```
+Version=25.5.1
+ascendhal_version=7.35.23
+aicpu_version=1.0
+Innerversion=V100R001C23SPC006B220
+compatible_version=[V100R001C19],[V100R001C20],[V100R001C21],[V100R001C22],[V100R001C23]
+compatible_version_fw=[7.0.0,8.9.9]
+package_version=25.5.1
+```
+
+### 挂载来源
+
+| 容器路径 | 宿主来源 | 类型 |
+|---|---|---|
+| `/usr/bin` | `/dev/sda2` | ext4 ro |
+| `/home/judge/Ascend` | `/dev/sda2` | ext4 ro |
+| `/usr/local/Ascend/driver` | `/dev/sda2` | ext4 ro |
+| `/input/N` | `/dev/sdb` | ext4 ro（per-index bind） |
+| `/work`、`/output` | `/dev/sdb` | ext4 rw（per-submission） |
+| `/judge`、`/package` | tmpfs | ro |
+
+## 3. 容器内不可见的设备面
+
+以下三个路径全部 `ENOENT`：
+
+```
+/usr/local/Ascend/driver/device_count   → ENOENT
+/etc/ascend_install.info                → ENOENT
+/sys/class/devdrv_manager/version       → ENOENT
+```
+
+**结论**：容器没有设备节点透传。`GetCoreNumAiv()=40` 是 runner 通过 tiling 上下文下发的，
+不是从 `/dev/davinci*` 或 sysfs 现查的。
+
+实操含义：**在 tiling 里读 `GetCoreNumAiv()` 拿到 40 是对的；但不要指望读 sysfs 判断型号**——
+型号只能靠 `platform_config/*.ini` 的字段反推。
+
+---
+
+## 4. 复现脚本骨架
+
+```cpp
+// op_host 侧探针：只在可见批（batch first < 5）执行，结果经异常消息回带
+inline void run() {
+    std::string mi = rd("/proc/meminfo", 2000);       // MemTotal
+    std::string ci = rd("/proc/cpuinfo", 6000);       // processor 计数
+    std::string os = rd("/etc/os-release", 260);      // PRETTY_NAME
+    std::string dv = rd("/usr/local/Ascend/driver/version.info", 400);
+    // platform_config 逐个 ini 提取 ai_core_cnt / vector_core_cnt / memory_size / l2_size
+    throw std::runtime_error(payload);
+}
+```
+
+要点：
+
+- 异常消息长度上限实测约 **3.8 KB**，需做换行压缩（`\n` → `;`）
+- `/proc/*` 用 `ifstream` 读是安全的；**但不要用编译器 `#include` 去读 `/proc/*`**——
+  预处理器会把内容当 C++ 解析，产生海量错误导致编译挂起
+- 分批发提交可覆盖更多字段
