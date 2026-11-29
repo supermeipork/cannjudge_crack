@@ -53,6 +53,35 @@
 | CANN（编译容器） | **cann-9.1.0** | 编译命令 `-I/home/judge/Ascend/cann-9.1.0/...` |
 | Driver | **25.5.1** | `/usr/local/Ascend/driver/version.info` |
 
+### 运行时实际使用的 CANN 版本（决定性证据）
+
+`/proc/1/environ` 与 `/proc/self/environ` 双读一致：
+
+```
+P1_ASCEND   = ASCEND_HOME_PATH=/home/judge/Ascend/cann-9.1.0
+P1_TOOLKIT  = ASCEND_TOOLKIT_HOME=/home/judge/Ascend/cann-9.1.0
+SELF_ASCEND = ASCEND_HOME_PATH=/home/judge/Ascend/cann-9.1.0
+SELF_TOOLKIT= ASCEND_TOOLKIT_HOME=/home/judge/Ascend/cann-9.1.0
+INFOFILE    = Install_Path=/home/judge/Ascend;Toolkit_InstallPath=/home/judge/Ascend/cann-9.1.0
+```
+
+⇒ **本题（2323）编译与运行都是 CANN 9.1.0**，runner 进程与 kernel 进程环境变量一致。
+
+### 但平台不是统一版本
+
+三份容器 mountinfo 快照对比：
+
+| 容器 | 提交号 | 题目 | 挂载的 CANN |
+|---|---|---|---|
+| `v4p0` | 1606271 | **2323** | **cann-9.1.0**（单独 ro bind） |
+| `v4p1` | 1606376 | **2323** | `/home/judge/Ascend` 整目录（含 9.1.0 + 9.0.0） |
+| `vec2` | 1606659 | **2524** | **cann-9.0.0**（单独 ro bind） |
+
+`/home/judge/Ascend/` 下同时存在 `cann-9.0.0` 与 `cann-9.1.0` 两个目录，2524 题绑定的是旧版 9.0.0。
+⇒ **版本按题（或按 problem revision）配置，不是全站统一。**
+
+基础镜像操作系统：**Ubuntu 22.04.4 LTS**。
+
 Driver 详情：
 
 ```

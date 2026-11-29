@@ -45,7 +45,7 @@
 | 宿主内存 | **1.47 TiB**（`MemTotal: 1,579,637,336 kB`） |
 | CPU 核数（容器可见） | **24** |
 | 操作系统 | **Ubuntu 22.04.4 LTS** |
-| CANN | **9.0.0**（运行）/ **9.1.0**（编译） |
+| CANN | **9.1.0**（编译与运行，`ASCEND_HOME_PATH`/`ASCEND_TOOLKIT_HOME` 实测一致） |
 | Driver | **25.5.1**（`V100R001C23SPC006B220`） |
 
 型号判定：kernel 内实测 `cores=40`，四个候选 ini 中只有 `Ascend910B4-1.ini` 的 `vector_core_cnt` 是 40。
