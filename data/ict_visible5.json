@@ -1,0 +1,4838 @@
+{
+ "2322": {
+  "pid": "6ad9857c3ff2fef7e8fd34ab",
+  "sid": "6b0ce83f85ad43bbe020b420",
+  "cases": {
+   "0": {
+    "function": "impl",
+    "inputs": [
+     {
+      "name": "input_values",
+      "kind": "dynamic",
+      "tensors": [
+       {
+        "file": "input_values_0.bin",
+        "dtype": "float32",
+        "shape": [
+         3
+        ],
+        "bytes": 12,
+        "sha256": "d6f256c81de5145e1f5104915d2798b3e21f29afd76dc0eb685d55583487c2df"
+       },
+       {
+        "file": "input_values_1.bin",
+        "dtype": "float32",
+        "shape": [
+         5
+        ],
+        "bytes": 20,
+        "sha256": "a041dc70ca0a75449c9802a1156582e45753d5bc6e78976b1695c1d7fc52fabd"
+       }
+      ]
+     }
+    ],
+    "outputs": [
+     {
+      "name": "output_data",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "output_data.bin",
+        "dtype": "float32",
+        "shape": [
+         8
+        ],
+        "bytes": 32,
+        "rtol": 0.0001,
+        "atol": 0.0001,
+        "tol": 0.0001
+       }
+      ]
+     }
+    ],
+    "attributes": {
+     "concat_dim": 0
+    }
+   },
+   "1": {
+    "function": "impl",
+    "inputs": [
+     {
+      "name": "input_values",
+      "kind": "dynamic",
+      "tensors": [
+       {
+        "file": "input_values_0.bin",
+        "dtype": "float16",
+        "shape": [
+         2,
+         3
+        ],
+        "bytes": 12,
+        "sha256": "d79b8a94fc8c33dc41990bcb2de96616e0dcb85b48acb6d689fc9b04d8c82257"
+       },
+       {
+        "file": "input_values_1.bin",
+        "dtype": "float16",
+        "shape": [
+         2,
+         4
+        ],
+        "bytes": 16,
+        "sha256": "62f3208374560f8ba3ea1addef7c390e944a4258d53865a4d7b155414888b7e3"
+       }
+      ]
+     }
+    ],
+    "outputs": [
+     {
+      "name": "output_data",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "output_data.bin",
+        "dtype": "float16",
+        "shape": [
+         2,
+         7
+        ],
+        "bytes": 28,
+        "rtol": 0.001,
+        "atol": 0.001,
+        "tol": 0.001
+       }
+      ]
+     }
+    ],
+    "attributes": {
+     "concat_dim": 1
+    }
+   },
+   "2": {
+    "function": "impl",
+    "inputs": [
+     {
+      "name": "input_values",
+      "kind": "dynamic",
+      "tensors": [
+       {
+        "file": "input_values_0.bin",
+        "dtype": "float32",
+        "shape": [
+         4,
+         2,
+         3
+        ],
+        "bytes": 96,
+        "sha256": "87f3845b7771a8256276848e0d53c30b5c2512861dac21a871a63d8cac7d7ccb"
+       },
+       {
+        "file": "input_values_1.bin",
+        "dtype": "float32",
+        "shape": [
+         4,
+         5,
+         3
+        ],
+        "bytes": 240,
+        "sha256": "a566f5b3c7cb19dcd9727481ff09771cd98f7bfb8d4aef6ccd5109677da62d03"
+       }
+      ]
+     }
+    ],
+    "outputs": [
+     {
+      "name": "output_data",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "output_data.bin",
+        "dtype": "float32",
+        "shape": [
+         4,
+         7,
+         3
+        ],
+        "bytes": 336,
+        "rtol": 0.0001,
+        "atol": 0.0001,
+        "tol": 0.0001
+       }
+      ]
+     }
+    ],
+    "attributes": {
+     "concat_dim": 1
+    }
+   },
+   "3": {
+    "function": "impl",
+    "inputs": [
+     {
+      "name": "input_values",
+      "kind": "dynamic",
+      "tensors": [
+       {
+        "file": "input_values_0.bin",
+        "dtype": "bfloat16",
+        "shape": [
+         3,
+         4
+        ],
+        "bytes": 24,
+        "sha256": "ddd806fdf20e697be364432a63c428fb4f93a0e116f120e5f729713cb7166d46"
+       },
+       {
+        "file": "input_values_1.bin",
+        "dtype": "bfloat16",
+        "shape": [
+         3,
+         6
+        ],
+        "bytes": 36,
+        "sha256": "270e6a9305fc766379ebbe0bdeaf4253a7030c094e33413075aaf7511f146fba"
+       }
+      ]
+     }
+    ],
+    "outputs": [
+     {
+      "name": "output_data",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "output_data.bin",
+        "dtype": "bfloat16",
+        "shape": [
+         3,
+         10
+        ],
+        "bytes": 60,
+        "rtol": 0.001,
+        "atol": 0.001,
+        "tol": 0.001
+       }
+      ]
+     }
+    ],
+    "attributes": {
+     "concat_dim": 1
+    }
+   },
+   "4": {
+    "function": "impl",
+    "inputs": [
+     {
+      "name": "input_values",
+      "kind": "dynamic",
+      "tensors": [
+       {
+        "file": "input_values_0.bin",
+        "dtype": "int8",
+        "shape": [
+         2,
+         8
+        ],
+        "bytes": 16,
+        "sha256": "3555e4cc3efa1fd57e9f398b809a663de27688e952d34bd0aa4395544e79589f"
+       },
+       {
+        "file": "input_values_1.bin",
+        "dtype": "int8",
+        "shape": [
+         5,
+         8
+        ],
+        "bytes": 40,
+        "sha256": "87123276fae596307db81e428339e69971e7d0fce82598dbe4541427d78634e3"
+       }
+      ]
+     }
+    ],
+    "outputs": [
+     {
+      "name": "output_data",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "output_data.bin",
+        "dtype": "int8",
+        "shape": [
+         7,
+         8
+        ],
+        "bytes": 56,
+        "rtol": 0,
+        "atol": 0,
+        "tol": 0
+       }
+      ]
+     }
+    ],
+    "attributes": {
+     "concat_dim": 0
+    }
+   }
+  }
+ },
+ "2323": {
+  "pid": "6ad9878b3ff2fef7e8fe31c1",
+  "sid": "6b0ce74185ad43bbe01da476",
+  "cases": {
+   "0": {
+    "function": "impl",
+    "inputs": [
+     {
+      "name": "x",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "x.bin",
+        "dtype": "float32",
+        "shape": [
+         2,
+         3,
+         4,
+         5
+        ],
+        "bytes": 480,
+        "sha256": "4e3a703f04b766f8ae9dce21910b4ccbf7527fb198e8a5b129f8d80bbfe33b85"
+       }
+      ]
+     }
+    ],
+    "outputs": [
+     {
+      "name": "y",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "y.bin",
+        "dtype": "float32",
+        "shape": [
+         2,
+         4,
+         3,
+         5
+        ],
+        "bytes": 480,
+        "rtol": 0.0001,
+        "atol": 0.0001,
+        "tol": 0.0001
+       }
+      ]
+     }
+    ],
+    "attributes": {
+     "perm": [
+      0,
+      2,
+      1,
+      3
+     ],
+     "shape": [
+      2,
+      4,
+      3,
+      5
+     ],
+     "transpose_first": true
+    }
+   },
+   "1": {
+    "function": "impl",
+    "inputs": [
+     {
+      "name": "x",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "x.bin",
+        "dtype": "float16",
+        "shape": [
+         8,
+         16
+        ],
+        "bytes": 256,
+        "sha256": "616c6719e474b885ee88a71ba1a2b07829402138b67a68a7fba70de2eb49850c"
+       }
+      ]
+     }
+    ],
+    "outputs": [
+     {
+      "name": "y",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "y.bin",
+        "dtype": "float16",
+        "shape": [
+         16,
+         8
+        ],
+        "bytes": 256,
+        "rtol": 0.001,
+        "atol": 0.001,
+        "tol": 0.001
+       }
+      ]
+     }
+    ],
+    "attributes": {
+     "perm": [
+      1,
+      0
+     ],
+     "shape": [
+      16,
+      8
+     ],
+     "transpose_first": true
+    }
+   },
+   "2": {
+    "function": "impl",
+    "inputs": [
+     {
+      "name": "x",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "x.bin",
+        "dtype": "bfloat16",
+        "shape": [
+         2,
+         3,
+         4
+        ],
+        "bytes": 48,
+        "sha256": "45caef76aa67476569d9116b9f4d154254b602b83010494cd8e7ccde7904f99b"
+       }
+      ]
+     }
+    ],
+    "outputs": [
+     {
+      "name": "y",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "y.bin",
+        "dtype": "bfloat16",
+        "shape": [
+         3,
+         4,
+         2
+        ],
+        "bytes": 48,
+        "rtol": 0.001,
+        "atol": 0.001,
+        "tol": 0.001
+       }
+      ]
+     }
+    ],
+    "attributes": {
+     "perm": [
+      2,
+      0,
+      1
+     ],
+     "shape": [
+      4,
+      2,
+      3
+     ],
+     "transpose_first": false
+    }
+   },
+   "3": {
+    "function": "impl",
+    "inputs": [
+     {
+      "name": "x",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "x.bin",
+        "dtype": "int8",
+        "shape": [
+         16,
+         8
+        ],
+        "bytes": 128,
+        "sha256": "daa98feaf2e7908159d37f8ecf313e7cd537570c1daa328aff35eae9043dcbf4"
+       }
+      ]
+     }
+    ],
+    "outputs": [
+     {
+      "name": "y",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "y.bin",
+        "dtype": "int8",
+        "shape": [
+         8,
+         16
+        ],
+        "bytes": 128,
+        "rtol": 0,
+        "atol": 0,
+        "tol": 0
+       }
+      ]
+     }
+    ],
+    "attributes": {
+     "perm": [
+      1,
+      0
+     ],
+     "shape": [
+      8,
+      16
+     ],
+     "transpose_first": true
+    }
+   },
+   "4": {
+    "function": "impl",
+    "inputs": [
+     {
+      "name": "x",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "x.bin",
+        "dtype": "int16",
+        "shape": [
+         7,
+         5
+        ],
+        "bytes": 70,
+        "sha256": "820992c078ca1fc75733670b0b3dc10d60acd275a128eec90217a340e5a68d95"
+       }
+      ]
+     }
+    ],
+    "outputs": [
+     {
+      "name": "y",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "y.bin",
+        "dtype": "int16",
+        "shape": [
+         5,
+         7
+        ],
+        "bytes": 70,
+        "rtol": 0,
+        "atol": 0,
+        "tol": 0
+       }
+      ]
+     }
+    ],
+    "attributes": {
+     "perm": [
+      1,
+      0
+     ],
+     "shape": [
+      5,
+      7
+     ],
+     "transpose_first": true
+    }
+   }
+  }
+ },
+ "2325": {
+  "pid": "6ad9a6b63ff2fef7e80bf2ab",
+  "sid": "6b0ce95285ad43bbe0241516",
+  "cases": {
+   "0": {
+    "function": "impl",
+    "inputs": [
+     {
+      "name": "log_probs",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "log_probs.bin",
+        "dtype": "float32",
+        "shape": [
+         10,
+         1,
+         5
+        ],
+        "bytes": 200,
+        "sha256": "3c199004a0f84809dabf3a6de8a7a2baa2a532b5b7a3ebba0b88eed0e46517a3"
+       }
+      ]
+     },
+     {
+      "name": "targets",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "targets.bin",
+        "dtype": "int32",
+        "shape": [
+         1,
+         8
+        ],
+        "bytes": 32,
+        "sha256": "17cde2f99c376b2448329dfbbc7cb1a15033aa06588dfb98953345a242b67eaa"
+       }
+      ]
+     },
+     {
+      "name": "input_lengths",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "input_lengths.bin",
+        "dtype": "int32",
+        "shape": [
+         1
+        ],
+        "bytes": 4,
+        "sha256": "075de2b906dbd7066da008cab735bee896370154603579a50122f9b88545bd45"
+       }
+      ]
+     },
+     {
+      "name": "target_lengths",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "target_lengths.bin",
+        "dtype": "int32",
+        "shape": [
+         1
+        ],
+        "bytes": 4,
+        "sha256": "dc765660b06ee03dd16fd7ca5b957e8c805161ac2c4af28c5a100ab2ab432ca1"
+       }
+      ]
+     }
+    ],
+    "outputs": [
+     {
+      "name": "neg_log_likelihood",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "neg_log_likelihood.bin",
+        "dtype": "float32",
+        "shape": [
+         1
+        ],
+        "bytes": 4,
+        "rtol": 0.0001,
+        "atol": 0.0001,
+        "tol": 0.0001
+       }
+      ]
+     },
+     {
+      "name": "log_alpha",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "log_alpha.bin",
+        "dtype": "float32",
+        "shape": [
+         1,
+         10,
+         17
+        ],
+        "bytes": 680,
+        "rtol": 0.0001,
+        "atol": 0.0001,
+        "tol": 0.0001
+       }
+      ]
+     }
+    ],
+    "attributes": {
+     "blank": 0,
+     "reduction": "mean",
+     "zero_infinity": false
+    }
+   },
+   "1": {
+    "function": "impl",
+    "inputs": [
+     {
+      "name": "log_probs",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "log_probs.bin",
+        "dtype": "float32",
+        "shape": [
+         4,
+         1,
+         5
+        ],
+        "bytes": 80,
+        "sha256": "577e63a3b9377ce95d9adc41dda277570fa277eab6f3976a743dabfb6484e5aa"
+       }
+      ]
+     },
+     {
+      "name": "targets",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "targets.bin",
+        "dtype": "int64",
+        "shape": [
+         1,
+         2
+        ],
+        "bytes": 16,
+        "sha256": "b1535c7783ea8829b6b0cf67704539798b4d16c39bf0bfe09494c5d9f12eee30"
+       }
+      ]
+     },
+     {
+      "name": "input_lengths",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "input_lengths.bin",
+        "dtype": "int32",
+        "shape": [
+         1
+        ],
+        "bytes": 4,
+        "sha256": "fb5e512425fc9449316ec95969ebe71e2d576dbab833d61e2a5b9330fd70ee02"
+       }
+      ]
+     },
+     {
+      "name": "target_lengths",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "target_lengths.bin",
+        "dtype": "int32",
+        "shape": [
+         1
+        ],
+        "bytes": 4,
+        "sha256": "26b25d457597a7b0463f9620f666dd10aa2c4373a505967c7c8d70922a2d6ece"
+       }
+      ]
+     }
+    ],
+    "outputs": [
+     {
+      "name": "neg_log_likelihood",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "neg_log_likelihood.bin",
+        "dtype": "float32",
+        "shape": [
+         1
+        ],
+        "bytes": 4,
+        "rtol": 0.0001,
+        "atol": 0.0001,
+        "tol": 0.0001
+       }
+      ]
+     },
+     {
+      "name": "log_alpha",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "log_alpha.bin",
+        "dtype": "float32",
+        "shape": [
+         1,
+         4,
+         5
+        ],
+        "bytes": 80,
+        "rtol": 0.0001,
+        "atol": 0.0001,
+        "tol": 0.0001
+       }
+      ]
+     }
+    ],
+    "attributes": {
+     "blank": 0,
+     "reduction": "mean",
+     "zero_infinity": false
+    }
+   },
+   "2": {
+    "function": "impl",
+    "inputs": [
+     {
+      "name": "log_probs",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "log_probs.bin",
+        "dtype": "float32",
+        "shape": [
+         4,
+         1,
+         5
+        ],
+        "bytes": 80,
+        "sha256": "58e4fbd34fb817f20021d8ed34a2a87ebf6be04e7d0ad3debcf0d634b33c5e0d"
+       }
+      ]
+     },
+     {
+      "name": "targets",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "targets.bin",
+        "dtype": "int32",
+        "shape": [
+         1,
+         2
+        ],
+        "bytes": 8,
+        "sha256": "0c40fc912bea3d01b4dbad07de4c8cf177ac0c424bc11d622d2239c0e5988986"
+       }
+      ]
+     },
+     {
+      "name": "input_lengths",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "input_lengths.bin",
+        "dtype": "int32",
+        "shape": [
+         1
+        ],
+        "bytes": 4,
+        "sha256": "fb5e512425fc9449316ec95969ebe71e2d576dbab833d61e2a5b9330fd70ee02"
+       }
+      ]
+     },
+     {
+      "name": "target_lengths",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "target_lengths.bin",
+        "dtype": "int32",
+        "shape": [
+         1
+        ],
+        "bytes": 4,
+        "sha256": "26b25d457597a7b0463f9620f666dd10aa2c4373a505967c7c8d70922a2d6ece"
+       }
+      ]
+     }
+    ],
+    "outputs": [
+     {
+      "name": "neg_log_likelihood",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "neg_log_likelihood.bin",
+        "dtype": "float32",
+        "shape": [
+         1
+        ],
+        "bytes": 4,
+        "rtol": 0.0001,
+        "atol": 0.0001,
+        "tol": 0.0001
+       }
+      ]
+     },
+     {
+      "name": "log_alpha",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "log_alpha.bin",
+        "dtype": "float32",
+        "shape": [
+         1,
+         4,
+         5
+        ],
+        "bytes": 80,
+        "rtol": 0.0001,
+        "atol": 0.0001,
+        "tol": 0.0001
+       }
+      ]
+     }
+    ],
+    "attributes": {
+     "blank": 0,
+     "reduction": "mean",
+     "zero_infinity": false
+    }
+   },
+   "3": {
+    "function": "impl",
+    "inputs": [
+     {
+      "name": "log_probs",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "log_probs.bin",
+        "dtype": "float32",
+        "shape": [
+         8,
+         1,
+         8
+        ],
+        "bytes": 256,
+        "sha256": "019df6b147f59462dc7f195187bb6890c2c428b2b6e1fbc18bbb0eacbfbf4223"
+       }
+      ]
+     },
+     {
+      "name": "targets",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "targets.bin",
+        "dtype": "int64",
+        "shape": [
+         1,
+         3
+        ],
+        "bytes": 24,
+        "sha256": "852902d5c4de33c3843b85f1d4494e8e34f8a65886fa9ba1eea95337d844ac80"
+       }
+      ]
+     },
+     {
+      "name": "input_lengths",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "input_lengths.bin",
+        "dtype": "int32",
+        "shape": [
+         1
+        ],
+        "bytes": 4,
+        "sha256": "dc765660b06ee03dd16fd7ca5b957e8c805161ac2c4af28c5a100ab2ab432ca1"
+       }
+      ]
+     },
+     {
+      "name": "target_lengths",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "target_lengths.bin",
+        "dtype": "int32",
+        "shape": [
+         1
+        ],
+        "bytes": 4,
+        "sha256": "9d9f290527a6be626a8f5985b26e19b237b44872b03631811df4416fc1713178"
+       }
+      ]
+     }
+    ],
+    "outputs": [
+     {
+      "name": "neg_log_likelihood",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "neg_log_likelihood.bin",
+        "dtype": "float32",
+        "shape": [
+         1
+        ],
+        "bytes": 4,
+        "rtol": 0.0001,
+        "atol": 0.0001,
+        "tol": 0.0001
+       }
+      ]
+     },
+     {
+      "name": "log_alpha",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "log_alpha.bin",
+        "dtype": "float32",
+        "shape": [
+         1,
+         8,
+         7
+        ],
+        "bytes": 224,
+        "rtol": 0.0001,
+        "atol": 0.0001,
+        "tol": 0.0001
+       }
+      ]
+     }
+    ],
+    "attributes": {
+     "blank": 1,
+     "reduction": "mean",
+     "zero_infinity": false
+    }
+   },
+   "4": {
+    "function": "impl",
+    "inputs": [
+     {
+      "name": "log_probs",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "log_probs.bin",
+        "dtype": "float32",
+        "shape": [
+         8,
+         1,
+         8
+        ],
+        "bytes": 256,
+        "sha256": "b3c7605216ff6754e594f81e8a7d68a38492f4e118caeb9434c5e40ee782cf62"
+       }
+      ]
+     },
+     {
+      "name": "targets",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "targets.bin",
+        "dtype": "int32",
+        "shape": [
+         1,
+         3
+        ],
+        "bytes": 12,
+        "sha256": "860bc8bc2e67b67a16153045ed806561135203adf761bc8053fdd4a09196eaa1"
+       }
+      ]
+     },
+     {
+      "name": "input_lengths",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "input_lengths.bin",
+        "dtype": "int32",
+        "shape": [
+         1
+        ],
+        "bytes": 4,
+        "sha256": "dc765660b06ee03dd16fd7ca5b957e8c805161ac2c4af28c5a100ab2ab432ca1"
+       }
+      ]
+     },
+     {
+      "name": "target_lengths",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "target_lengths.bin",
+        "dtype": "int32",
+        "shape": [
+         1
+        ],
+        "bytes": 4,
+        "sha256": "9d9f290527a6be626a8f5985b26e19b237b44872b03631811df4416fc1713178"
+       }
+      ]
+     }
+    ],
+    "outputs": [
+     {
+      "name": "neg_log_likelihood",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "neg_log_likelihood.bin",
+        "dtype": "float32",
+        "shape": [
+         1
+        ],
+        "bytes": 4,
+        "rtol": 0.0001,
+        "atol": 0.0001,
+        "tol": 0.0001
+       }
+      ]
+     },
+     {
+      "name": "log_alpha",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "log_alpha.bin",
+        "dtype": "float32",
+        "shape": [
+         1,
+         8,
+         7
+        ],
+        "bytes": 224,
+        "rtol": 0.0001,
+        "atol": 0.0001,
+        "tol": 0.0001
+       }
+      ]
+     }
+    ],
+    "attributes": {
+     "blank": 1,
+     "reduction": "mean",
+     "zero_infinity": false
+    }
+   }
+  }
+ },
+ "2326": {
+  "pid": "6ad9a82a3ff2fef7e80ca549",
+  "sid": "6b0cea2a85ad43bbe026c5e3",
+  "cases": {
+   "0": {
+    "function": "impl",
+    "inputs": [
+     {
+      "name": "x",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "x.bin",
+        "dtype": "float32",
+        "shape": [
+         4,
+         6,
+         8
+        ],
+        "bytes": 768,
+        "sha256": "645cec2b52ef5b71a1e1751558b6eded38f0ee04ae796130fd62a4c69a346c9e"
+       }
+      ]
+     },
+     {
+      "name": "gamma",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "gamma.bin",
+        "dtype": "float32",
+        "shape": [
+         6,
+         8
+        ],
+        "bytes": 192,
+        "sha256": "1ae07fbcf2466f08c323df5ccae53ee480e4c48fc4307ee645fcfd0ed0dc3b5a"
+       }
+      ]
+     },
+     {
+      "name": "beta",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "beta.bin",
+        "dtype": "float32",
+        "shape": [
+         6,
+         8
+        ],
+        "bytes": 192,
+        "sha256": "e0a83e9e9eedbd9efc68ef719513e5a570ccec4493bdf91df368d7d527f32826"
+       }
+      ]
+     }
+    ],
+    "outputs": [
+     {
+      "name": "y",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "y.bin",
+        "dtype": "float32",
+        "shape": [
+         4,
+         6,
+         8
+        ],
+        "bytes": 768,
+        "rtol": 0.0001,
+        "atol": 0.0001,
+        "tol": 0.0001
+       }
+      ]
+     },
+     {
+      "name": "mean",
+      "kind": "optional",
+      "tensors": [
+       {
+        "file": "mean.bin",
+        "dtype": "float32",
+        "shape": [
+         4,
+         1,
+         1
+        ],
+        "bytes": 16,
+        "rtol": 0.0001,
+        "atol": 0.0001,
+        "tol": 0.0001
+       }
+      ]
+     },
+     {
+      "name": "rstd",
+      "kind": "optional",
+      "tensors": [
+       {
+        "file": "rstd.bin",
+        "dtype": "float32",
+        "shape": [
+         4,
+         1,
+         1
+        ],
+        "bytes": 16,
+        "rtol": 0.0001,
+        "atol": 0.0001,
+        "tol": 0.0001
+       }
+      ]
+     }
+    ],
+    "attributes": {
+     "begin_norm_axis": 1,
+     "begin_params_axis": 1,
+     "epsilon": 1e-05
+    }
+   },
+   "1": {
+    "function": "impl",
+    "inputs": [
+     {
+      "name": "x",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "x.bin",
+        "dtype": "float32",
+        "shape": [
+         4,
+         6,
+         8
+        ],
+        "bytes": 768,
+        "sha256": "8f30728f91fe5493728f075a8554967307622085c9eaab1ffada892acc22adb2"
+       }
+      ]
+     },
+     {
+      "name": "gamma",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "gamma.bin",
+        "dtype": "float32",
+        "shape": [
+         6,
+         8
+        ],
+        "bytes": 192,
+        "sha256": "e66ea7d9a17138f33da52af5c5c25342f258371531351e8fa3d4f8230485023b"
+       }
+      ]
+     },
+     {
+      "name": "beta",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "beta.bin",
+        "dtype": "float32",
+        "shape": [
+         6,
+         8
+        ],
+        "bytes": 192,
+        "sha256": "6ad1e56b34f072c31cfb0df97674a01ac745a27b358dc7c744698822428e5bbe"
+       }
+      ]
+     }
+    ],
+    "outputs": [
+     {
+      "name": "y",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "y.bin",
+        "dtype": "float32",
+        "shape": [
+         4,
+         6,
+         8
+        ],
+        "bytes": 768,
+        "rtol": 0.0001,
+        "atol": 0.0001,
+        "tol": 0.0001
+       }
+      ]
+     },
+     {
+      "name": "mean",
+      "kind": "optional",
+      "tensors": [
+       {
+        "file": "mean.bin",
+        "dtype": "float32",
+        "shape": [
+         4,
+         1,
+         1
+        ],
+        "bytes": 16,
+        "rtol": 0.0001,
+        "atol": 0.0001,
+        "tol": 0.0001
+       }
+      ]
+     },
+     {
+      "name": "rstd",
+      "kind": "optional",
+      "tensors": [
+       {
+        "file": "rstd.bin",
+        "dtype": "float32",
+        "shape": [
+         4,
+         1,
+         1
+        ],
+        "bytes": 16,
+        "rtol": 0.0001,
+        "atol": 0.0001,
+        "tol": 0.0001
+       }
+      ]
+     }
+    ],
+    "attributes": {
+     "begin_norm_axis": 1,
+     "begin_params_axis": 1,
+     "epsilon": 1e-05
+    }
+   },
+   "2": {
+    "function": "impl",
+    "inputs": [
+     {
+      "name": "x",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "x.bin",
+        "dtype": "bfloat16",
+        "shape": [
+         4,
+         6,
+         8
+        ],
+        "bytes": 384,
+        "sha256": "3add8c9a04acfb504ecf85b43e680ca0db43e3b6a4719ac4c9590c93b1a4cd32"
+       }
+      ]
+     },
+     {
+      "name": "gamma",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "gamma.bin",
+        "dtype": "bfloat16",
+        "shape": [
+         6,
+         8
+        ],
+        "bytes": 96,
+        "sha256": "b876d786a833a310f63f69e002473b510008037a0f3738a83e1bd9828bd03f4d"
+       }
+      ]
+     },
+     {
+      "name": "beta",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "beta.bin",
+        "dtype": "bfloat16",
+        "shape": [
+         6,
+         8
+        ],
+        "bytes": 96,
+        "sha256": "85a1c3bd252484fbc3bd8963f554dcc80b2807c9b51838431b61a4240304bd05"
+       }
+      ]
+     }
+    ],
+    "outputs": [
+     {
+      "name": "y",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "y.bin",
+        "dtype": "bfloat16",
+        "shape": [
+         4,
+         6,
+         8
+        ],
+        "bytes": 384,
+        "rtol": 0.001,
+        "atol": 0.001,
+        "tol": 0.001
+       }
+      ]
+     },
+     {
+      "name": "mean",
+      "kind": "optional",
+      "tensors": [
+       {
+        "file": "mean.bin",
+        "dtype": "bfloat16",
+        "shape": [
+         4,
+         1,
+         1
+        ],
+        "bytes": 8,
+        "rtol": 0.001,
+        "atol": 0.001,
+        "tol": 0.001
+       }
+      ]
+     },
+     {
+      "name": "rstd",
+      "kind": "optional",
+      "tensors": [
+       {
+        "file": "rstd.bin",
+        "dtype": "bfloat16",
+        "shape": [
+         4,
+         1,
+         1
+        ],
+        "bytes": 8,
+        "rtol": 0.001,
+        "atol": 0.001,
+        "tol": 0.001
+       }
+      ]
+     }
+    ],
+    "attributes": {
+     "begin_norm_axis": 1,
+     "begin_params_axis": 1,
+     "epsilon": 1e-05
+    }
+   },
+   "3": {
+    "function": "impl",
+    "inputs": [
+     {
+      "name": "x",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "x.bin",
+        "dtype": "float32",
+        "shape": [
+         4,
+         6,
+         8
+        ],
+        "bytes": 768,
+        "sha256": "acb0cfa5e00beb15de1b1fb0306c8a3ea7959a489e834cfc3f922891b43b6660"
+       }
+      ]
+     },
+     {
+      "name": "gamma",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "gamma.bin",
+        "dtype": "float32",
+        "shape": [
+         6,
+         8
+        ],
+        "bytes": 192,
+        "sha256": "76b495510beec4f2b4c6ccd17d89f6d31666305f7495eb7b2663753251a51c67"
+       }
+      ]
+     },
+     {
+      "name": "beta",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "beta.bin",
+        "dtype": "float32",
+        "shape": [
+         6,
+         8
+        ],
+        "bytes": 192,
+        "sha256": "159102597d2a4f48f33d20763a39f0a8f925901b3d4f2ecdfbee9cb535e7fdac"
+       }
+      ]
+     }
+    ],
+    "outputs": [
+     {
+      "name": "y",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "y.bin",
+        "dtype": "float32",
+        "shape": [
+         4,
+         6,
+         8
+        ],
+        "bytes": 768,
+        "rtol": 0.0001,
+        "atol": 0.0001,
+        "tol": 0.0001
+       }
+      ]
+     },
+     {
+      "name": "mean",
+      "kind": "optional",
+      "tensors": [
+       {
+        "file": "mean.bin",
+        "dtype": "float32",
+        "shape": [
+         4,
+         1,
+         1
+        ],
+        "bytes": 16,
+        "rtol": 0.0001,
+        "atol": 0.0001,
+        "tol": 0.0001
+       }
+      ]
+     },
+     {
+      "name": "rstd",
+      "kind": "optional",
+      "tensors": [
+       {
+        "file": "rstd.bin",
+        "dtype": "float32",
+        "shape": [
+         4,
+         1,
+         1
+        ],
+        "bytes": 16,
+        "rtol": 0.0001,
+        "atol": 0.0001,
+        "tol": 0.0001
+       }
+      ]
+     }
+    ],
+    "attributes": {
+     "begin_norm_axis": 1,
+     "begin_params_axis": 1,
+     "epsilon": 1e-05
+    }
+   },
+   "4": {
+    "function": "impl",
+    "inputs": [
+     {
+      "name": "x",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "x.bin",
+        "dtype": "bfloat16",
+        "shape": [
+         4,
+         6,
+         8
+        ],
+        "bytes": 384,
+        "sha256": "a974fef86548ba58d34c4ebe14506a15ad18cf8c660a9704a3c8d243e4e956f1"
+       }
+      ]
+     },
+     {
+      "name": "gamma",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "gamma.bin",
+        "dtype": "float32",
+        "shape": [
+         6,
+         8
+        ],
+        "bytes": 192,
+        "sha256": "49d05eff9f21c6af48da423047ab8d33341eaca0b21cb41f46d55757447b1bdb"
+       }
+      ]
+     },
+     {
+      "name": "beta",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "beta.bin",
+        "dtype": "float32",
+        "shape": [
+         6,
+         8
+        ],
+        "bytes": 192,
+        "sha256": "431a68ea4d0e9db6c1f681a2674af1656c44ba21825599f146cc9ad9cfe6fa93"
+       }
+      ]
+     }
+    ],
+    "outputs": [
+     {
+      "name": "y",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "y.bin",
+        "dtype": "bfloat16",
+        "shape": [
+         4,
+         6,
+         8
+        ],
+        "bytes": 384,
+        "rtol": 0.001,
+        "atol": 0.001,
+        "tol": 0.001
+       }
+      ]
+     },
+     {
+      "name": "mean",
+      "kind": "optional",
+      "tensors": [
+       {
+        "file": "mean.bin",
+        "dtype": "bfloat16",
+        "shape": [
+         4,
+         1,
+         1
+        ],
+        "bytes": 8,
+        "rtol": 0.001,
+        "atol": 0.001,
+        "tol": 0.001
+       }
+      ]
+     },
+     {
+      "name": "rstd",
+      "kind": "optional",
+      "tensors": [
+       {
+        "file": "rstd.bin",
+        "dtype": "bfloat16",
+        "shape": [
+         4,
+         1,
+         1
+        ],
+        "bytes": 8,
+        "rtol": 0.001,
+        "atol": 0.001,
+        "tol": 0.001
+       }
+      ]
+     }
+    ],
+    "attributes": {
+     "begin_norm_axis": 1,
+     "begin_params_axis": 1,
+     "epsilon": 1e-08
+    }
+   }
+  }
+ },
+ "2327": {
+  "pid": "6ad9a9933ff2fef7e80d562e",
+  "sid": "6b0ceaff85ad43bbe0296e8e",
+  "cases": {
+   "0": {
+    "function": "impl",
+    "inputs": [
+     {
+      "name": "x",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "x.bin",
+        "dtype": "float32",
+        "shape": [
+         4,
+         6
+        ],
+        "bytes": 96,
+        "sha256": "d5d3c1a11fd30873398049e8f02013aa9277e707aa01da088b6d045cd6ab7e6b"
+       }
+      ]
+     },
+     {
+      "name": "target",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "target.bin",
+        "dtype": "int32",
+        "shape": [
+         4,
+         6
+        ],
+        "bytes": 96,
+        "sha256": "f27212c9d52f99f6c2fe9e686324fb1663957fbdad13da6efef6861b47791616"
+       }
+      ]
+     }
+    ],
+    "outputs": [
+     {
+      "name": "y",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "y.bin",
+        "dtype": "float32",
+        "shape": [
+         1
+        ],
+        "bytes": 4,
+        "rtol": 0.0001,
+        "atol": 0.0001,
+        "tol": 0.0001
+       }
+      ]
+     },
+     {
+      "name": "is_target",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "is_target.bin",
+        "dtype": "int32",
+        "shape": [
+         4,
+         6
+        ],
+        "bytes": 96,
+        "rtol": 0,
+        "atol": 0,
+        "tol": 0
+       }
+      ]
+     }
+    ],
+    "attributes": {
+     "reduction": "mean"
+    }
+   },
+   "1": {
+    "function": "impl",
+    "inputs": [
+     {
+      "name": "x",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "x.bin",
+        "dtype": "float32",
+        "shape": [
+         4,
+         6
+        ],
+        "bytes": 96,
+        "sha256": "e9abbb2fa1401a4cc369b221f7013c391fbe3c026422dc324fc51eabb5c4d0f3"
+       }
+      ]
+     },
+     {
+      "name": "target",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "target.bin",
+        "dtype": "int32",
+        "shape": [
+         4,
+         6
+        ],
+        "bytes": 96,
+        "sha256": "76db8c80e9bceb726e6b7254b7fe3715c618d301971007852f862804b14e2c71"
+       }
+      ]
+     }
+    ],
+    "outputs": [
+     {
+      "name": "y",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "y.bin",
+        "dtype": "float32",
+        "shape": [
+         1
+        ],
+        "bytes": 4,
+        "rtol": 0.0001,
+        "atol": 0.0001,
+        "tol": 0.0001
+       }
+      ]
+     },
+     {
+      "name": "is_target",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "is_target.bin",
+        "dtype": "int32",
+        "shape": [
+         4,
+         6
+        ],
+        "bytes": 96,
+        "rtol": 0,
+        "atol": 0,
+        "tol": 0
+       }
+      ]
+     }
+    ],
+    "attributes": {
+     "reduction": "mean"
+    }
+   },
+   "2": {
+    "function": "impl",
+    "inputs": [
+     {
+      "name": "x",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "x.bin",
+        "dtype": "float16",
+        "shape": [
+         4,
+         6
+        ],
+        "bytes": 48,
+        "sha256": "210b5a82f0e515d425bc1644062f01e7fefc0bd2a5a16d275804be4917ef7aef"
+       }
+      ]
+     },
+     {
+      "name": "target",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "target.bin",
+        "dtype": "int32",
+        "shape": [
+         4,
+         6
+        ],
+        "bytes": 96,
+        "sha256": "dd87bfc8bed3f3976334437c61e87bb942db7991f95a08dc13b396f3663fa31a"
+       }
+      ]
+     }
+    ],
+    "outputs": [
+     {
+      "name": "y",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "y.bin",
+        "dtype": "float16",
+        "shape": [
+         1
+        ],
+        "bytes": 2,
+        "rtol": 0.001,
+        "atol": 0.001,
+        "tol": 0.001
+       }
+      ]
+     },
+     {
+      "name": "is_target",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "is_target.bin",
+        "dtype": "int32",
+        "shape": [
+         4,
+         6
+        ],
+        "bytes": 96,
+        "rtol": 0,
+        "atol": 0,
+        "tol": 0
+       }
+      ]
+     }
+    ],
+    "attributes": {
+     "reduction": "mean"
+    }
+   },
+   "3": {
+    "function": "impl",
+    "inputs": [
+     {
+      "name": "x",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "x.bin",
+        "dtype": "bfloat16",
+        "shape": [
+         4,
+         6
+        ],
+        "bytes": 48,
+        "sha256": "057a0704a682cbbb3bc2277eab56e96af750fd5067434b98ae198c418eb6c121"
+       }
+      ]
+     },
+     {
+      "name": "target",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "target.bin",
+        "dtype": "int32",
+        "shape": [
+         4,
+         6
+        ],
+        "bytes": 96,
+        "sha256": "e386382aa31d124aa65e915ba994f6577cbed1fe793c2c1e80903191f6e9b712"
+       }
+      ]
+     }
+    ],
+    "outputs": [
+     {
+      "name": "y",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "y.bin",
+        "dtype": "bfloat16",
+        "shape": [
+         1
+        ],
+        "bytes": 2,
+        "rtol": 0.001,
+        "atol": 0.001,
+        "tol": 0.001
+       }
+      ]
+     },
+     {
+      "name": "is_target",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "is_target.bin",
+        "dtype": "int32",
+        "shape": [
+         4,
+         6
+        ],
+        "bytes": 96,
+        "rtol": 0,
+        "atol": 0,
+        "tol": 0
+       }
+      ]
+     }
+    ],
+    "attributes": {
+     "reduction": "mean"
+    }
+   },
+   "4": {
+    "function": "impl",
+    "inputs": [
+     {
+      "name": "x",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "x.bin",
+        "dtype": "float32",
+        "shape": [
+         5,
+         8
+        ],
+        "bytes": 160,
+        "sha256": "29072349a84e7911f53fc7b6706397d3d06a40074ee8151c99afeb4d81fefb2c"
+       }
+      ]
+     },
+     {
+      "name": "target",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "target.bin",
+        "dtype": "int32",
+        "shape": [
+         5,
+         8
+        ],
+        "bytes": 160,
+        "sha256": "a683999eade7f0d1e4576de4e4695b024d0e076c60919fa2683153758be2cd96"
+       }
+      ]
+     }
+    ],
+    "outputs": [
+     {
+      "name": "y",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "y.bin",
+        "dtype": "float32",
+        "shape": [
+         1
+        ],
+        "bytes": 4,
+        "rtol": 0.0001,
+        "atol": 0.0001,
+        "tol": 0.0001
+       }
+      ]
+     },
+     {
+      "name": "is_target",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "is_target.bin",
+        "dtype": "int32",
+        "shape": [
+         5,
+         8
+        ],
+        "bytes": 160,
+        "rtol": 0,
+        "atol": 0,
+        "tol": 0
+       }
+      ]
+     }
+    ],
+    "attributes": {
+     "reduction": "sum"
+    }
+   }
+  }
+ },
+ "2328": {
+  "pid": "6ad9ab403ff2fef7e80e2a1d",
+  "sid": "6b0cf16485ad43bbe03c96fb",
+  "cases": {
+   "0": {
+    "function": "impl",
+    "inputs": [
+     {
+      "name": "x",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "x.bin",
+        "dtype": "float32",
+        "shape": [
+         1,
+         1,
+         8,
+         8
+        ],
+        "bytes": 256,
+        "sha256": "fc59a925fc367467e8798c228d7cea0d534f0a2bcf1c8792b4e1a82ba5b2c352"
+       }
+      ]
+     },
+     {
+      "name": "paddings",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "paddings.bin",
+        "dtype": "int32",
+        "shape": [
+         4,
+         2
+        ],
+        "bytes": 32,
+        "sha256": "2a029532f5fb5ec198cf69e5e64013f37189f1674082f8f4eecaa95e716c6be9"
+       }
+      ]
+     }
+    ],
+    "outputs": [
+     {
+      "name": "y",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "y.bin",
+        "dtype": "float32",
+        "shape": [
+         1,
+         1,
+         4,
+         4
+        ],
+        "bytes": 64,
+        "rtol": 0.0001,
+        "atol": 0.0001,
+        "tol": 0.0001
+       }
+      ]
+     }
+    ],
+    "attributes": {
+     "mode": "reflect",
+     "paddings_contiguous": true
+    }
+   },
+   "1": {
+    "function": "impl",
+    "inputs": [
+     {
+      "name": "x",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "x.bin",
+        "dtype": "float16",
+        "shape": [
+         1,
+         1,
+         8,
+         8
+        ],
+        "bytes": 128,
+        "sha256": "6e4fa7ee41411fbd868a9241f973e565a91a68dc1b6fa971ad02d333b74263af"
+       }
+      ]
+     },
+     {
+      "name": "paddings",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "paddings.bin",
+        "dtype": "int32",
+        "shape": [
+         4,
+         2
+        ],
+        "bytes": 32,
+        "sha256": "f4f5a54e1c441732af2ad62d4f9d5ac28f526d28d29462cfb8b502f483bb059d"
+       }
+      ]
+     }
+    ],
+    "outputs": [
+     {
+      "name": "y",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "y.bin",
+        "dtype": "float16",
+        "shape": [
+         1,
+         1,
+         4,
+         8
+        ],
+        "bytes": 64,
+        "rtol": 0.001,
+        "atol": 0.001,
+        "tol": 0.001
+       }
+      ]
+     }
+    ],
+    "attributes": {
+     "mode": "reflect",
+     "paddings_contiguous": true
+    }
+   },
+   "2": {
+    "function": "impl",
+    "inputs": [
+     {
+      "name": "x",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "x.bin",
+        "dtype": "float32",
+        "shape": [
+         1,
+         1,
+         8,
+         8
+        ],
+        "bytes": 256,
+        "sha256": "7800edb383125b051a3a9fe1b546206f02edb85b0e28eecccf872ee3f1e9093a"
+       }
+      ]
+     },
+     {
+      "name": "paddings",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "paddings.bin",
+        "dtype": "int32",
+        "shape": [
+         4,
+         2
+        ],
+        "bytes": 32,
+        "sha256": "405a1769821b3d1b95e04f864832e8a3dc4ed620fc9154deeb0ac1d3efe1b168"
+       }
+      ]
+     }
+    ],
+    "outputs": [
+     {
+      "name": "y",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "y.bin",
+        "dtype": "float32",
+        "shape": [
+         1,
+         1,
+         8,
+         4
+        ],
+        "bytes": 128,
+        "rtol": 0.0001,
+        "atol": 0.0001,
+        "tol": 0.0001
+       }
+      ]
+     }
+    ],
+    "attributes": {
+     "mode": "reflect",
+     "paddings_contiguous": true
+    }
+   },
+   "3": {
+    "function": "impl",
+    "inputs": [
+     {
+      "name": "x",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "x.bin",
+        "dtype": "float16",
+        "shape": [
+         1,
+         1,
+         8,
+         8
+        ],
+        "bytes": 128,
+        "sha256": "fe21a9d6060bb881fb057b11c00c881cfd198efb963167bec1fc04af40816389"
+       }
+      ]
+     },
+     {
+      "name": "paddings",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "paddings.bin",
+        "dtype": "int32",
+        "shape": [
+         4,
+         2
+        ],
+        "bytes": 32,
+        "sha256": "eeb59ffe1ad6ccec9862cd448cc5a122bd76068d602e008bdf10f300126ab3b6"
+       }
+      ]
+     }
+    ],
+    "outputs": [
+     {
+      "name": "y",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "y.bin",
+        "dtype": "float16",
+        "shape": [
+         1,
+         1,
+         6,
+         6
+        ],
+        "bytes": 72,
+        "rtol": 0.001,
+        "atol": 0.001,
+        "tol": 0.001
+       }
+      ]
+     }
+    ],
+    "attributes": {
+     "mode": "reflect",
+     "paddings_contiguous": true
+    }
+   },
+   "4": {
+    "function": "impl",
+    "inputs": [
+     {
+      "name": "x",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "x.bin",
+        "dtype": "float32",
+        "shape": [
+         1,
+         1,
+         7,
+         7
+        ],
+        "bytes": 196,
+        "sha256": "4fd6446da5294a799bb8cb43276e06444d1cac711e2c4d99260e19c53f4f21b5"
+       }
+      ]
+     },
+     {
+      "name": "paddings",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "paddings.bin",
+        "dtype": "int32",
+        "shape": [
+         4,
+         2
+        ],
+        "bytes": 32,
+        "sha256": "2a029532f5fb5ec198cf69e5e64013f37189f1674082f8f4eecaa95e716c6be9"
+       }
+      ]
+     }
+    ],
+    "outputs": [
+     {
+      "name": "y",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "y.bin",
+        "dtype": "float32",
+        "shape": [
+         1,
+         1,
+         3,
+         3
+        ],
+        "bytes": 36,
+        "rtol": 0.0001,
+        "atol": 0.0001,
+        "tol": 0.0001
+       }
+      ]
+     }
+    ],
+    "attributes": {
+     "mode": "reflect",
+     "paddings_contiguous": true
+    }
+   }
+  }
+ },
+ "2329": {
+  "pid": "6ad9acd63ff2fef7e80ed46e",
+  "sid": "6b0ceca985ad43bbe02e5a7f",
+  "cases": {
+   "0": {
+    "function": "impl",
+    "inputs": [
+     {
+      "name": "grads",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "grads.bin",
+        "dtype": "float32",
+        "shape": [
+         4,
+         6,
+         8
+        ],
+        "bytes": 768,
+        "sha256": "63868540856bd199744fcd55d9575454ec1ba808cc68e2ca248a35980ece1e05"
+       }
+      ]
+     },
+     {
+      "name": "features",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "features.bin",
+        "dtype": "float32",
+        "shape": [
+         4,
+         6,
+         8
+        ],
+        "bytes": 768,
+        "sha256": "b7e263ea6fd5a19b14cab4a7c243749b5f95832efdca814470390b1914e45850"
+       }
+      ]
+     },
+     {
+      "name": "weights",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "weights.bin",
+        "dtype": "float32",
+        "shape": [
+         6
+        ],
+        "bytes": 24,
+        "sha256": "99bcf0e8c82b4e5cde5f6d28a3067c520062525f28941cb5954ab350e92d4de4"
+       }
+      ]
+     }
+    ],
+    "outputs": [
+     {
+      "name": "dx",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "dx.bin",
+        "dtype": "float32",
+        "shape": [
+         4,
+         6,
+         8
+        ],
+        "bytes": 768,
+        "rtol": 0.0001,
+        "atol": 0.0001,
+        "tol": 0.0001
+       }
+      ]
+     },
+     {
+      "name": "update",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "update.bin",
+        "dtype": "float32",
+        "shape": [
+         4,
+         6,
+         8
+        ],
+        "bytes": 768,
+        "rtol": 0.0001,
+        "atol": 0.0001,
+        "tol": 0.0001
+       }
+      ]
+     }
+    ],
+    "attributes": {}
+   },
+   "1": {
+    "function": "impl",
+    "inputs": [
+     {
+      "name": "grads",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "grads.bin",
+        "dtype": "float32",
+        "shape": [
+         4,
+         6,
+         8
+        ],
+        "bytes": 768,
+        "sha256": "da870ec388ef5f690ebd6acb32c8deb6e6f9dd4d9a3ae7c17a54900f8907ff0f"
+       }
+      ]
+     },
+     {
+      "name": "features",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "features.bin",
+        "dtype": "float32",
+        "shape": [
+         4,
+         6,
+         8
+        ],
+        "bytes": 768,
+        "sha256": "524477e9c90587b1fd5b6c629c0f26f9e0fd86c5b1d306e9ad125c10cf6d4f0e"
+       }
+      ]
+     },
+     {
+      "name": "weights",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "weights.bin",
+        "dtype": "float32",
+        "shape": [
+         6
+        ],
+        "bytes": 24,
+        "sha256": "c0da36539c025d2584d44a33bc7a695e61cec2b5463d34ed18b5e78cf104fcde"
+       }
+      ]
+     }
+    ],
+    "outputs": [
+     {
+      "name": "dx",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "dx.bin",
+        "dtype": "float32",
+        "shape": [
+         4,
+         6,
+         8
+        ],
+        "bytes": 768,
+        "rtol": 0.0001,
+        "atol": 0.0001,
+        "tol": 0.0001
+       }
+      ]
+     },
+     {
+      "name": "update",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "update.bin",
+        "dtype": "float32",
+        "shape": [
+         4,
+         6,
+         8
+        ],
+        "bytes": 768,
+        "rtol": 0.0001,
+        "atol": 0.0001,
+        "tol": 0.0001
+       }
+      ]
+     }
+    ],
+    "attributes": {}
+   },
+   "2": {
+    "function": "impl",
+    "inputs": [
+     {
+      "name": "grads",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "grads.bin",
+        "dtype": "float32",
+        "shape": [
+         4,
+         6,
+         8
+        ],
+        "bytes": 768,
+        "sha256": "1655ec4c4295c64019fb8031f3c96484e844edc8abed5fc2d443861150f6742f"
+       }
+      ]
+     },
+     {
+      "name": "features",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "features.bin",
+        "dtype": "float32",
+        "shape": [
+         4,
+         6,
+         8
+        ],
+        "bytes": 768,
+        "sha256": "45dbeab26d3efbcf3d475bf86fb91f1dbec639d297c37632615c189373771265"
+       }
+      ]
+     },
+     {
+      "name": "weights",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "weights.bin",
+        "dtype": "float32",
+        "shape": [
+         6
+        ],
+        "bytes": 24,
+        "sha256": "c79fd302fa433629008fc4434a30a11e1ca97c20cfbac48a81c5a296d1f2ad04"
+       }
+      ]
+     }
+    ],
+    "outputs": [
+     {
+      "name": "dx",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "dx.bin",
+        "dtype": "float32",
+        "shape": [
+         4,
+         6,
+         8
+        ],
+        "bytes": 768,
+        "rtol": 0.0001,
+        "atol": 0.0001,
+        "tol": 0.0001
+       }
+      ]
+     },
+     {
+      "name": "update",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "update.bin",
+        "dtype": "float32",
+        "shape": [
+         4,
+         6,
+         8
+        ],
+        "bytes": 768,
+        "rtol": 0.0001,
+        "atol": 0.0001,
+        "tol": 0.0001
+       }
+      ]
+     }
+    ],
+    "attributes": {}
+   },
+   "3": {
+    "function": "impl",
+    "inputs": [
+     {
+      "name": "grads",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "grads.bin",
+        "dtype": "float32",
+        "shape": [
+         2,
+         3,
+         4
+        ],
+        "bytes": 96,
+        "sha256": "0bc37771f543fc5221c020021e7fb647cae0ca819f02ed96d681ea999b76d205"
+       }
+      ]
+     },
+     {
+      "name": "features",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "features.bin",
+        "dtype": "float32",
+        "shape": [
+         2,
+         3,
+         4
+        ],
+        "bytes": 96,
+        "sha256": "749f68c8349d19fad528350e7f13079becdaf3c43579b4affa50fefd636b5fbe"
+       }
+      ]
+     },
+     {
+      "name": "weights",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "weights.bin",
+        "dtype": "float32",
+        "shape": [
+         3
+        ],
+        "bytes": 12,
+        "sha256": "dbde3f595c2501dfce3d0c8a02ec2baaeac2c2a514757d9660d1948dc072c540"
+       }
+      ]
+     }
+    ],
+    "outputs": [
+     {
+      "name": "dx",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "dx.bin",
+        "dtype": "float32",
+        "shape": [
+         2,
+         3,
+         4
+        ],
+        "bytes": 96,
+        "rtol": 0.0001,
+        "atol": 0.0001,
+        "tol": 0.0001
+       }
+      ]
+     },
+     {
+      "name": "update",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "update.bin",
+        "dtype": "float32",
+        "shape": [
+         2,
+         3,
+         4
+        ],
+        "bytes": 96,
+        "rtol": 0.0001,
+        "atol": 0.0001,
+        "tol": 0.0001
+       }
+      ]
+     }
+    ],
+    "attributes": {}
+   },
+   "4": {
+    "function": "impl",
+    "inputs": [
+     {
+      "name": "grads",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "grads.bin",
+        "dtype": "float16",
+        "shape": [
+         2,
+         3,
+         4
+        ],
+        "bytes": 48,
+        "sha256": "9f782e44213843968b0ad43d8a51a912a1a56fd41a2a3ec637afa1dfd53f6979"
+       }
+      ]
+     },
+     {
+      "name": "features",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "features.bin",
+        "dtype": "float16",
+        "shape": [
+         2,
+         3,
+         4
+        ],
+        "bytes": 48,
+        "sha256": "971201e02b3ffe42ad051928b968fe8ba2749ee339d184f13316565986c4eee6"
+       }
+      ]
+     },
+     {
+      "name": "weights",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "weights.bin",
+        "dtype": "float16",
+        "shape": [
+         3
+        ],
+        "bytes": 6,
+        "sha256": "5d53f4734b0514b1e9c10cd3c98a4047ab037e6b47aa834f0b79597405b662f0"
+       }
+      ]
+     }
+    ],
+    "outputs": [
+     {
+      "name": "dx",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "dx.bin",
+        "dtype": "float16",
+        "shape": [
+         2,
+         3,
+         4
+        ],
+        "bytes": 48,
+        "rtol": 0.001,
+        "atol": 0.001,
+        "tol": 0.001
+       }
+      ]
+     },
+     {
+      "name": "update",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "update.bin",
+        "dtype": "float16",
+        "shape": [
+         2,
+         3,
+         4
+        ],
+        "bytes": 48,
+        "rtol": 0.001,
+        "atol": 0.001,
+        "tol": 0.001
+       }
+      ]
+     }
+    ],
+    "attributes": {}
+   }
+  }
+ },
+ "2330": {
+  "pid": "6ad9af1f3ff2fef7e80fec69",
+  "sid": "6b0ced7e85ad43bbe030fa69",
+  "cases": {
+   "0": {
+    "function": "impl",
+    "inputs": [
+     {
+      "name": "var",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "var.bin",
+        "dtype": "int8",
+        "shape": [
+         1,
+         2,
+         32
+        ],
+        "bytes": 64,
+        "sha256": "50a6d4e48f7b840fe66ec9cb659df63ebeb512fa44826cb75fee20945aa94afa"
+       }
+      ]
+     },
+     {
+      "name": "indices",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "indices.bin",
+        "dtype": "int32",
+        "shape": [
+         1
+        ],
+        "bytes": 4,
+        "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+       }
+      ]
+     },
+     {
+      "name": "updates",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "updates.bin",
+        "dtype": "float16",
+        "shape": [
+         1,
+         1,
+         32
+        ],
+        "bytes": 64,
+        "sha256": "44e0dc639a90673607909eeb721cd191ddc0d4b97c66881f947f4750d306ade2"
+       }
+      ]
+     },
+     {
+      "name": "quant_scales",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "quant_scales.bin",
+        "dtype": "float32",
+        "shape": [
+         1,
+         1,
+         32
+        ],
+        "bytes": 128,
+        "sha256": "b500a744a6c26614eb958a700a9b8c781c3b02b618098d8d223fc143d17cf1cb"
+       }
+      ]
+     },
+     {
+      "name": "quant_zero_points",
+      "kind": "optional",
+      "tensors": [
+       {
+        "file": "quant_zero_points.bin",
+        "dtype": "int32",
+        "shape": [
+         1,
+         1,
+         32
+        ],
+        "bytes": 128,
+        "sha256": "deb8f1dfe434caa685548c74f7668f784a74d7a6cd84cdbf55a5b9ef631f55d6"
+       }
+      ]
+     }
+    ],
+    "outputs": [
+     {
+      "name": "var_out",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "var_out.bin",
+        "dtype": "int8",
+        "shape": [
+         1,
+         2,
+         32
+        ],
+        "bytes": 64,
+        "rtol": 0,
+        "atol": 0,
+        "tol": 0
+       }
+      ]
+     }
+    ],
+    "attributes": {
+     "reduce": "update",
+     "axis": -2,
+     "quant_axis": -1,
+     "reciprocal_scale": false
+    }
+   },
+   "1": {
+    "function": "impl",
+    "inputs": [
+     {
+      "name": "var",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "var.bin",
+        "dtype": "int8",
+        "shape": [
+         2,
+         3,
+         32
+        ],
+        "bytes": 192,
+        "sha256": "c8781b570f2d9be2cafa5c52339f4599e463a0ea35247754b59fad2b5807fefb"
+       }
+      ]
+     },
+     {
+      "name": "indices",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "indices.bin",
+        "dtype": "int64",
+        "shape": [
+         2
+        ],
+        "bytes": 16,
+        "sha256": "0c730b69905c5ef7a4ca5269f72365400bde2dd2c04eaf9bbb3d1c4a265a0131"
+       }
+      ]
+     },
+     {
+      "name": "updates",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "updates.bin",
+        "dtype": "float16",
+        "shape": [
+         2,
+         1,
+         32
+        ],
+        "bytes": 128,
+        "sha256": "224c4322777b24e3a570966cf6215e40005abec32fc67d9f646b08be51fc9e57"
+       }
+      ]
+     },
+     {
+      "name": "quant_scales",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "quant_scales.bin",
+        "dtype": "float32",
+        "shape": [
+         1,
+         1,
+         32
+        ],
+        "bytes": 128,
+        "sha256": "d9b8aefc025e58c1a441bac3bdd802d46dcf5cfa6945432c63618a9676978431"
+       }
+      ]
+     },
+     {
+      "name": "quant_zero_points",
+      "kind": "optional",
+      "tensors": [
+       {
+        "file": "quant_zero_points.bin",
+        "dtype": "int32",
+        "shape": [
+         1,
+         1,
+         32
+        ],
+        "bytes": 128,
+        "sha256": "deb8f1dfe434caa685548c74f7668f784a74d7a6cd84cdbf55a5b9ef631f55d6"
+       }
+      ]
+     }
+    ],
+    "outputs": [
+     {
+      "name": "var_out",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "var_out.bin",
+        "dtype": "int8",
+        "shape": [
+         2,
+         3,
+         32
+        ],
+        "bytes": 192,
+        "rtol": 0,
+        "atol": 0,
+        "tol": 0
+       }
+      ]
+     }
+    ],
+    "attributes": {
+     "reduce": "update",
+     "axis": -2,
+     "quant_axis": -1,
+     "reciprocal_scale": false
+    }
+   },
+   "2": {
+    "function": "impl",
+    "inputs": [
+     {
+      "name": "var",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "var.bin",
+        "dtype": "int8",
+        "shape": [
+         3,
+         4,
+         32
+        ],
+        "bytes": 384,
+        "sha256": "ba8139fdd5c1c2e9ccae1e9123717f07b243407930864f37338513e6cb12b8d6"
+       }
+      ]
+     },
+     {
+      "name": "indices",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "indices.bin",
+        "dtype": "int32",
+        "shape": [
+         3
+        ],
+        "bytes": 12,
+        "sha256": "ad5dc1478de06a4c2728ea528bd9361a4b945e92a414bf4d180cedaaeaa5f4cc"
+       }
+      ]
+     },
+     {
+      "name": "updates",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "updates.bin",
+        "dtype": "bfloat16",
+        "shape": [
+         3,
+         1,
+         32
+        ],
+        "bytes": 192,
+        "sha256": "59f4361b5e736e30fb548aba0708b97afba8b153f912e38a9e205de7f5c2c683"
+       }
+      ]
+     },
+     {
+      "name": "quant_scales",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "quant_scales.bin",
+        "dtype": "bfloat16",
+        "shape": [
+         1,
+         1,
+         32
+        ],
+        "bytes": 64,
+        "sha256": "301ad516d236af9a63603702fbccf81b36a66f4fe5d037266e3e09bd133c4bc3"
+       }
+      ]
+     },
+     {
+      "name": "quant_zero_points",
+      "kind": "optional",
+      "tensors": [
+       {
+        "file": "quant_zero_points.bin",
+        "dtype": "bfloat16",
+        "shape": [
+         1,
+         1,
+         32
+        ],
+        "bytes": 64,
+        "sha256": "bedfaf0dcc03a09ca26cb7792dbe242547766af4a397029cf24f098e9b46be1e"
+       }
+      ]
+     }
+    ],
+    "outputs": [
+     {
+      "name": "var_out",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "var_out.bin",
+        "dtype": "int8",
+        "shape": [
+         3,
+         4,
+         32
+        ],
+        "bytes": 384,
+        "rtol": 0,
+        "atol": 0,
+        "tol": 0
+       }
+      ]
+     }
+    ],
+    "attributes": {
+     "reduce": "update",
+     "axis": -2,
+     "quant_axis": -1,
+     "reciprocal_scale": false
+    }
+   },
+   "3": {
+    "function": "impl",
+    "inputs": [
+     {
+      "name": "var",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "var.bin",
+        "dtype": "int8",
+        "shape": [
+         1,
+         3,
+         32
+        ],
+        "bytes": 96,
+        "sha256": "64cd49259ed8ed2950a4f737d9d77ee483f0dceea7c1061759279fb3d2db7e52"
+       }
+      ]
+     },
+     {
+      "name": "indices",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "indices.bin",
+        "dtype": "int64",
+        "shape": [
+         1
+        ],
+        "bytes": 8,
+        "sha256": "7c9fa136d4413fa6173637e883b6998d32e1d675f88cddff9dcbcf331820f4b8"
+       }
+      ]
+     },
+     {
+      "name": "updates",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "updates.bin",
+        "dtype": "bfloat16",
+        "shape": [
+         1,
+         2,
+         32
+        ],
+        "bytes": 128,
+        "sha256": "a4dfefa848586cc9ca7503c0f919f6fb1b5efb4cd7b4e2c73056940ffbf4c3f5"
+       }
+      ]
+     },
+     {
+      "name": "quant_scales",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "quant_scales.bin",
+        "dtype": "bfloat16",
+        "shape": [
+         1,
+         1,
+         32
+        ],
+        "bytes": 64,
+        "sha256": "c03f5f4c29dbee7b78cabab86ed737db3e7fee7b1fb825be1957d246eac6bd9a"
+       }
+      ]
+     },
+     {
+      "name": "quant_zero_points",
+      "kind": "optional",
+      "tensors": [
+       {
+        "file": "quant_zero_points.bin",
+        "dtype": "bfloat16",
+        "shape": [
+         1,
+         1,
+         32
+        ],
+        "bytes": 64,
+        "sha256": "bedfaf0dcc03a09ca26cb7792dbe242547766af4a397029cf24f098e9b46be1e"
+       }
+      ]
+     }
+    ],
+    "outputs": [
+     {
+      "name": "var_out",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "var_out.bin",
+        "dtype": "int8",
+        "shape": [
+         1,
+         3,
+         32
+        ],
+        "bytes": 96,
+        "rtol": 0,
+        "atol": 0,
+        "tol": 0
+       }
+      ]
+     }
+    ],
+    "attributes": {
+     "reduce": "update",
+     "axis": -2,
+     "quant_axis": -1,
+     "reciprocal_scale": false
+    }
+   },
+   "4": {
+    "function": "impl",
+    "inputs": [
+     {
+      "name": "var",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "var.bin",
+        "dtype": "int8",
+        "shape": [
+         2,
+         3,
+         5,
+         32
+        ],
+        "bytes": 960,
+        "sha256": "60dd682ecac0b406b391b82c6f37005de5e009852e5d970af20cf3d374cab7f8"
+       }
+      ]
+     },
+     {
+      "name": "indices",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "indices.bin",
+        "dtype": "int32",
+        "shape": [
+         2
+        ],
+        "bytes": 8,
+        "sha256": "2fcd151b8295e8b3bf8ec64ede173523417960a8db6cbc569de9a25a458f9135"
+       }
+      ]
+     },
+     {
+      "name": "updates",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "updates.bin",
+        "dtype": "float16",
+        "shape": [
+         2,
+         3,
+         2,
+         32
+        ],
+        "bytes": 768,
+        "sha256": "285c53308718a1491650fa08f97f78eebaa1959bad49ca6c899ce71049a98564"
+       }
+      ]
+     },
+     {
+      "name": "quant_scales",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "quant_scales.bin",
+        "dtype": "float32",
+        "shape": [
+         1,
+         1,
+         32
+        ],
+        "bytes": 128,
+        "sha256": "b500a744a6c26614eb958a700a9b8c781c3b02b618098d8d223fc143d17cf1cb"
+       }
+      ]
+     },
+     {
+      "name": "quant_zero_points",
+      "kind": "optional",
+      "tensors": [
+       {
+        "file": "quant_zero_points.bin",
+        "dtype": "int32",
+        "shape": [
+         1,
+         1,
+         32
+        ],
+        "bytes": 128,
+        "sha256": "deb8f1dfe434caa685548c74f7668f784a74d7a6cd84cdbf55a5b9ef631f55d6"
+       }
+      ]
+     }
+    ],
+    "outputs": [
+     {
+      "name": "var_out",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "var_out.bin",
+        "dtype": "int8",
+        "shape": [
+         2,
+         3,
+         5,
+         32
+        ],
+        "bytes": 960,
+        "rtol": 0,
+        "atol": 0,
+        "tol": 0
+       }
+      ]
+     }
+    ],
+    "attributes": {
+     "reduce": "update",
+     "axis": -2,
+     "quant_axis": -1,
+     "reciprocal_scale": false
+    }
+   }
+  }
+ },
+ "2331": {
+  "pid": "6ad9b1783ff2fef7e81136f2",
+  "sid": "6b0cee5485ad43bbe0337285",
+  "cases": {
+   "0": {
+    "function": "impl",
+    "inputs": [
+     {
+      "name": "shape",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "shape.bin",
+        "dtype": "int32",
+        "shape": [
+         4
+        ],
+        "bytes": 16,
+        "sha256": "b35a10c764778866e34111165fc69660c6171df0cb0141e39fa0217ef7a97646"
+       }
+      ]
+     },
+     {
+      "name": "begin",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "begin.bin",
+        "dtype": "int32",
+        "shape": [
+         4
+        ],
+        "bytes": 16,
+        "sha256": "c363a7bc246a6180ed9330821f26c31b9a43d94a8462e5d95d8d6face2253822"
+       }
+      ]
+     },
+     {
+      "name": "end",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "end.bin",
+        "dtype": "int32",
+        "shape": [
+         4
+        ],
+        "bytes": 16,
+        "sha256": "b35a10c764778866e34111165fc69660c6171df0cb0141e39fa0217ef7a97646"
+       }
+      ]
+     },
+     {
+      "name": "strides",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "strides.bin",
+        "dtype": "int32",
+        "shape": [
+         4
+        ],
+        "bytes": 16,
+        "sha256": "1b897dddd4c151e2a2e6e3e91b7ea0f7fc4fd5ed00ef1c9669e8566393a02586"
+       }
+      ]
+     },
+     {
+      "name": "dy",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "dy.bin",
+        "dtype": "float32",
+        "shape": [
+         2,
+         3,
+         5,
+         6
+        ],
+        "bytes": 720,
+        "sha256": "018611ee4807bafbaca825e8460f8e4a2d63463cc037c8163a3f3724079c659a"
+       }
+      ]
+     }
+    ],
+    "outputs": [
+     {
+      "name": "y",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "y.bin",
+        "dtype": "float32",
+        "shape": [
+         2,
+         4,
+         5,
+         6
+        ],
+        "bytes": 960,
+        "rtol": 0.0001,
+        "atol": 0.0001,
+        "tol": 0.0001
+       }
+      ]
+     }
+    ],
+    "attributes": {
+     "begin_mask": 0,
+     "end_mask": 0,
+     "ellipsis_mask": 0,
+     "new_axis_mask": 0,
+     "shrink_axis_mask": 0
+    }
+   },
+   "1": {
+    "function": "impl",
+    "inputs": [
+     {
+      "name": "shape",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "shape.bin",
+        "dtype": "int32",
+        "shape": [
+         2
+        ],
+        "bytes": 8,
+        "sha256": "cc64e39e1d38c7bf38b8fccf98e0f9c424fd65bd40a7d3926b20ca79a9239df3"
+       }
+      ]
+     },
+     {
+      "name": "begin",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "begin.bin",
+        "dtype": "int32",
+        "shape": [
+         2
+        ],
+        "bytes": 8,
+        "sha256": "0c4e029a83ab41187951add19d4e8e22b91e3ba081699ddbb3973a25f6df197f"
+       }
+      ]
+     },
+     {
+      "name": "end",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "end.bin",
+        "dtype": "int32",
+        "shape": [
+         2
+        ],
+        "bytes": 8,
+        "sha256": "04b37e303aab5f9b4a180ace8b192b9123431e203b06864fa0eddfe7a1e63650"
+       }
+      ]
+     },
+     {
+      "name": "strides",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "strides.bin",
+        "dtype": "int32",
+        "shape": [
+         2
+        ],
+        "bytes": 8,
+        "sha256": "7b2ed67587fcbc411fcb4b71b1cef1ef6cd9edf948148414cf5f0ab21362b9aa"
+       }
+      ]
+     },
+     {
+      "name": "dy",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "dy.bin",
+        "dtype": "float16",
+        "shape": [
+         3,
+         3
+        ],
+        "bytes": 18,
+        "sha256": "103841568f9a300393c2b7cd1cec0711a3c481be27d234d7d2c4093868d1506d"
+       }
+      ]
+     }
+    ],
+    "outputs": [
+     {
+      "name": "y",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "y.bin",
+        "dtype": "float16",
+        "shape": [
+         8,
+         4
+        ],
+        "bytes": 64,
+        "rtol": 0.001,
+        "atol": 0.001,
+        "tol": 0.001
+       }
+      ]
+     }
+    ],
+    "attributes": {
+     "begin_mask": 0,
+     "end_mask": 0,
+     "ellipsis_mask": 0,
+     "new_axis_mask": 0,
+     "shrink_axis_mask": 0
+    }
+   },
+   "2": {
+    "function": "impl",
+    "inputs": [
+     {
+      "name": "shape",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "shape.bin",
+        "dtype": "int64",
+        "shape": [
+         2
+        ],
+        "bytes": 16,
+        "sha256": "1f281a4e0796fb60a61ac8465ede08be33c78f17d117b218255cec97679d556a"
+       }
+      ]
+     },
+     {
+      "name": "begin",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "begin.bin",
+        "dtype": "int64",
+        "shape": [
+         2
+        ],
+        "bytes": 16,
+        "sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb"
+       }
+      ]
+     },
+     {
+      "name": "end",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "end.bin",
+        "dtype": "int64",
+        "shape": [
+         2
+        ],
+        "bytes": 16,
+        "sha256": "1f281a4e0796fb60a61ac8465ede08be33c78f17d117b218255cec97679d556a"
+       }
+      ]
+     },
+     {
+      "name": "strides",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "strides.bin",
+        "dtype": "int64",
+        "shape": [
+         2
+        ],
+        "bytes": 16,
+        "sha256": "814dd7b9784d57c15b9c2972e9b4fd6cf7e164f8162a934bdb2452a413dab1f7"
+       }
+      ]
+     },
+     {
+      "name": "dy",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "dy.bin",
+        "dtype": "bfloat16",
+        "shape": [
+         7,
+         8
+        ],
+        "bytes": 112,
+        "sha256": "b275ce795a35560c106f7e278764d354b369b8a558e251b0dd71d26ed78a65e8"
+       }
+      ]
+     }
+    ],
+    "outputs": [
+     {
+      "name": "y",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "y.bin",
+        "dtype": "bfloat16",
+        "shape": [
+         7,
+         8
+        ],
+        "bytes": 112,
+        "rtol": 0.001,
+        "atol": 0.001,
+        "tol": 0.001
+       }
+      ]
+     }
+    ],
+    "attributes": {
+     "begin_mask": 0,
+     "end_mask": 0,
+     "ellipsis_mask": 0,
+     "new_axis_mask": 0,
+     "shrink_axis_mask": 0
+    }
+   },
+   "3": {
+    "function": "impl",
+    "inputs": [
+     {
+      "name": "shape",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "shape.bin",
+        "dtype": "int64",
+        "shape": [
+         3
+        ],
+        "bytes": 24,
+        "sha256": "abec784182c0e0f94fa0b437fd95992de2ba67b479f3f9073ef1d9f36c86a14d"
+       }
+      ]
+     },
+     {
+      "name": "begin",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "begin.bin",
+        "dtype": "int64",
+        "shape": [
+         3
+        ],
+        "bytes": 24,
+        "sha256": "87d82d155685fda42f606911efa50ac195bef4be188fcd1ecdb773d60e88ae5f"
+       }
+      ]
+     },
+     {
+      "name": "end",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "end.bin",
+        "dtype": "int64",
+        "shape": [
+         3
+        ],
+        "bytes": 24,
+        "sha256": "c2c02e0d026a53a82f3ed4738e87cdafad71c1980c009533258a10df3c4e0ee7"
+       }
+      ]
+     },
+     {
+      "name": "strides",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "strides.bin",
+        "dtype": "int64",
+        "shape": [
+         3
+        ],
+        "bytes": 24,
+        "sha256": "605390e5a369ee568b19ead1733af824c7c1d286d7d24b86283238fc44a99334"
+       }
+      ]
+     },
+     {
+      "name": "dy",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "dy.bin",
+        "dtype": "float32",
+        "shape": [
+         3,
+         2,
+         2
+        ],
+        "bytes": 48,
+        "sha256": "0a950afcf1040df5622c14d67c1425695d12a2f0a67c2780746ff61accb9ce0b"
+       }
+      ]
+     }
+    ],
+    "outputs": [
+     {
+      "name": "y",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "y.bin",
+        "dtype": "float32",
+        "shape": [
+         3,
+         4,
+         2
+        ],
+        "bytes": 96,
+        "rtol": 0.0001,
+        "atol": 0.0001,
+        "tol": 0.0001
+       }
+      ]
+     }
+    ],
+    "attributes": {
+     "begin_mask": 0,
+     "end_mask": 0,
+     "ellipsis_mask": 0,
+     "new_axis_mask": 0,
+     "shrink_axis_mask": 0
+    }
+   },
+   "4": {
+    "function": "impl",
+    "inputs": [
+     {
+      "name": "shape",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "shape.bin",
+        "dtype": "int64",
+        "shape": [
+         2
+        ],
+        "bytes": 16,
+        "sha256": "f04810a763f2d12de7aa82398fa5b68412770dad21b2ad603182768335eb6d4f"
+       }
+      ]
+     },
+     {
+      "name": "begin",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "begin.bin",
+        "dtype": "int64",
+        "shape": [
+         2
+        ],
+        "bytes": 16,
+        "sha256": "b1535c7783ea8829b6b0cf67704539798b4d16c39bf0bfe09494c5d9f12eee30"
+       }
+      ]
+     },
+     {
+      "name": "end",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "end.bin",
+        "dtype": "int64",
+        "shape": [
+         2
+        ],
+        "bytes": 16,
+        "sha256": "f04810a763f2d12de7aa82398fa5b68412770dad21b2ad603182768335eb6d4f"
+       }
+      ]
+     },
+     {
+      "name": "strides",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "strides.bin",
+        "dtype": "int64",
+        "shape": [
+         2
+        ],
+        "bytes": 16,
+        "sha256": "814dd7b9784d57c15b9c2972e9b4fd6cf7e164f8162a934bdb2452a413dab1f7"
+       }
+      ]
+     },
+     {
+      "name": "dy",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "dy.bin",
+        "dtype": "float16",
+        "shape": [
+         14,
+         3
+        ],
+        "bytes": 84,
+        "sha256": "83aa79cdc0036b54fba9ee4fd004da878db3dffacce0fd78754318015fd151a3"
+       }
+      ]
+     }
+    ],
+    "outputs": [
+     {
+      "name": "y",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "y.bin",
+        "dtype": "float16",
+        "shape": [
+         16,
+         3
+        ],
+        "bytes": 96,
+        "rtol": 0.001,
+        "atol": 0.001,
+        "tol": 0.001
+       }
+      ]
+     }
+    ],
+    "attributes": {
+     "begin_mask": 0,
+     "end_mask": 0,
+     "ellipsis_mask": 0,
+     "new_axis_mask": 0,
+     "shrink_axis_mask": 0
+    }
+   }
+  }
+ },
+ "2332": {
+  "pid": "6ad9b33d3ff2fef7e8129852",
+  "sid": "6b0cef2985ad43bbe035f074",
+  "cases": {
+   "0": {
+    "function": "impl",
+    "inputs": [
+     {
+      "name": "total_sum",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "total_sum.bin",
+        "dtype": "float32",
+        "shape": [
+         1,
+         6
+        ],
+        "bytes": 24,
+        "sha256": "fc971d5e7a2a116c1e4d242cd5566bb679b149c1e535b0ea46a5d1f96375f6a4"
+       }
+      ]
+     },
+     {
+      "name": "total_square_sum",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "total_square_sum.bin",
+        "dtype": "float32",
+        "shape": [
+         1,
+         6
+        ],
+        "bytes": 24,
+        "sha256": "4d00ee266bbee0742fc8b07c4f8a66051621c751954e8b8a0e1d1f6dcdb8893d"
+       }
+      ]
+     },
+     {
+      "name": "sample_count",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "sample_count.bin",
+        "dtype": "int32",
+        "shape": [
+         1
+        ],
+        "bytes": 4,
+        "sha256": "40e736c02a102a050e1555781b4171020a4279adaa7ed9ca3cc9633a0ade9c37"
+       }
+      ]
+     },
+     {
+      "name": "mean",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "mean.bin",
+        "dtype": "float32",
+        "shape": [
+         6
+        ],
+        "bytes": 24,
+        "sha256": "fde205955623a58fc57b209e9b0a521563bec7ab9bd28fe5d16dbf87661bbf0b"
+       }
+      ]
+     },
+     {
+      "name": "variance",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "variance.bin",
+        "dtype": "float32",
+        "shape": [
+         6
+        ],
+        "bytes": 24,
+        "sha256": "c2249c5dba559238ae367012429a4fa64c676b0c4ce3f3e49305948db528f187"
+       }
+      ]
+     }
+    ],
+    "outputs": [
+     {
+      "name": "batch_mean",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "batch_mean.bin",
+        "dtype": "float32",
+        "shape": [
+         6
+        ],
+        "bytes": 24,
+        "rtol": 0.0001,
+        "atol": 0.0001,
+        "tol": 0.0001
+       }
+      ]
+     },
+     {
+      "name": "batch_invstd",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "batch_invstd.bin",
+        "dtype": "float32",
+        "shape": [
+         6
+        ],
+        "bytes": 24,
+        "rtol": 0.0001,
+        "atol": 0.0001,
+        "tol": 0.0001
+       }
+      ]
+     },
+     {
+      "name": "new_mean",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "new_mean.bin",
+        "dtype": "float32",
+        "shape": [
+         6
+        ],
+        "bytes": 24,
+        "rtol": 0.0001,
+        "atol": 0.0001,
+        "tol": 0.0001
+       }
+      ]
+     },
+     {
+      "name": "new_variance",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "new_variance.bin",
+        "dtype": "float32",
+        "shape": [
+         6
+        ],
+        "bytes": 24,
+        "rtol": 0.0001,
+        "atol": 0.0001,
+        "tol": 0.0001
+       }
+      ]
+     }
+    ],
+    "attributes": {
+     "momentum": 0.1,
+     "eps": 1e-05
+    }
+   },
+   "1": {
+    "function": "impl",
+    "inputs": [
+     {
+      "name": "total_sum",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "total_sum.bin",
+        "dtype": "float32",
+        "shape": [
+         1,
+         8
+        ],
+        "bytes": 32,
+        "sha256": "efebc13ca3e844b22fd75db08c23d20da659e5f376d98b7c323b233023b85770"
+       }
+      ]
+     },
+     {
+      "name": "total_square_sum",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "total_square_sum.bin",
+        "dtype": "float32",
+        "shape": [
+         1,
+         8
+        ],
+        "bytes": 32,
+        "sha256": "7a71c4b193b4f59b27f40aa26408553580792739f6929c65b204c484bee7971d"
+       }
+      ]
+     },
+     {
+      "name": "sample_count",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "sample_count.bin",
+        "dtype": "int32",
+        "shape": [
+         1
+        ],
+        "bytes": 4,
+        "sha256": "40e736c02a102a050e1555781b4171020a4279adaa7ed9ca3cc9633a0ade9c37"
+       }
+      ]
+     },
+     {
+      "name": "mean",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "mean.bin",
+        "dtype": "float32",
+        "shape": [
+         8
+        ],
+        "bytes": 32,
+        "sha256": "efa99fb71c2b49b9bf9e1e5c1374a267701cc0b929ed6c5a17302418dd81f110"
+       }
+      ]
+     },
+     {
+      "name": "variance",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "variance.bin",
+        "dtype": "float32",
+        "shape": [
+         8
+        ],
+        "bytes": 32,
+        "sha256": "1e24d3d3661cbe8a87f4887467bb8efd4e99ddf98e066e8113887b58e25ae135"
+       }
+      ]
+     }
+    ],
+    "outputs": [
+     {
+      "name": "batch_mean",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "batch_mean.bin",
+        "dtype": "float32",
+        "shape": [
+         8
+        ],
+        "bytes": 32,
+        "rtol": 0.0001,
+        "atol": 0.0001,
+        "tol": 0.0001
+       }
+      ]
+     },
+     {
+      "name": "batch_invstd",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "batch_invstd.bin",
+        "dtype": "float32",
+        "shape": [
+         8
+        ],
+        "bytes": 32,
+        "rtol": 0.0001,
+        "atol": 0.0001,
+        "tol": 0.0001
+       }
+      ]
+     },
+     {
+      "name": "new_mean",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "new_mean.bin",
+        "dtype": "float32",
+        "shape": [
+         8
+        ],
+        "bytes": 32,
+        "rtol": 0.0001,
+        "atol": 0.0001,
+        "tol": 0.0001
+       }
+      ]
+     },
+     {
+      "name": "new_variance",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "new_variance.bin",
+        "dtype": "float32",
+        "shape": [
+         8
+        ],
+        "bytes": 32,
+        "rtol": 0.0001,
+        "atol": 0.0001,
+        "tol": 0.0001
+       }
+      ]
+     }
+    ],
+    "attributes": {
+     "momentum": 0.1,
+     "eps": 1e-05
+    }
+   },
+   "2": {
+    "function": "impl",
+    "inputs": [
+     {
+      "name": "total_sum",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "total_sum.bin",
+        "dtype": "float16",
+        "shape": [
+         1,
+         8
+        ],
+        "bytes": 16,
+        "sha256": "e56e63f183679f7d658313ae16ae8bf25641f8c8e3d37870cb3586357d840347"
+       }
+      ]
+     },
+     {
+      "name": "total_square_sum",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "total_square_sum.bin",
+        "dtype": "float16",
+        "shape": [
+         1,
+         8
+        ],
+        "bytes": 16,
+        "sha256": "ce84d28937dcc23db159ae52a0d86735a86ec24d2ccef69e82789a7abb6ba89a"
+       }
+      ]
+     },
+     {
+      "name": "sample_count",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "sample_count.bin",
+        "dtype": "int32",
+        "shape": [
+         1
+        ],
+        "bytes": 4,
+        "sha256": "40e736c02a102a050e1555781b4171020a4279adaa7ed9ca3cc9633a0ade9c37"
+       }
+      ]
+     },
+     {
+      "name": "mean",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "mean.bin",
+        "dtype": "float16",
+        "shape": [
+         8
+        ],
+        "bytes": 16,
+        "sha256": "f71e49a3d79da44359f148672de7e24c5329007e94809a1d8afea538e125eaf2"
+       }
+      ]
+     },
+     {
+      "name": "variance",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "variance.bin",
+        "dtype": "float16",
+        "shape": [
+         8
+        ],
+        "bytes": 16,
+        "sha256": "bdb5b35825360153d3a24369904ab6493446f3ad5e396a0512e223fe53783bdc"
+       }
+      ]
+     }
+    ],
+    "outputs": [
+     {
+      "name": "batch_mean",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "batch_mean.bin",
+        "dtype": "float16",
+        "shape": [
+         8
+        ],
+        "bytes": 16,
+        "rtol": 0.001,
+        "atol": 0.001,
+        "tol": 0.001
+       }
+      ]
+     },
+     {
+      "name": "batch_invstd",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "batch_invstd.bin",
+        "dtype": "float16",
+        "shape": [
+         8
+        ],
+        "bytes": 16,
+        "rtol": 0.001,
+        "atol": 0.001,
+        "tol": 0.001
+       }
+      ]
+     },
+     {
+      "name": "new_mean",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "new_mean.bin",
+        "dtype": "float32",
+        "shape": [
+         8
+        ],
+        "bytes": 32,
+        "rtol": 0.0001,
+        "atol": 0.0001,
+        "tol": 0.0001
+       }
+      ]
+     },
+     {
+      "name": "new_variance",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "new_variance.bin",
+        "dtype": "float32",
+        "shape": [
+         8
+        ],
+        "bytes": 32,
+        "rtol": 0.0001,
+        "atol": 0.0001,
+        "tol": 0.0001
+       }
+      ]
+     }
+    ],
+    "attributes": {
+     "momentum": 0.1,
+     "eps": 1e-05
+    }
+   },
+   "3": {
+    "function": "impl",
+    "inputs": [
+     {
+      "name": "total_sum",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "total_sum.bin",
+        "dtype": "float16",
+        "shape": [
+         1,
+         16
+        ],
+        "bytes": 32,
+        "sha256": "b3431f03779b46bdfda5ce37579751959aa69e1ead38a4f4610ffbed3b25c011"
+       }
+      ]
+     },
+     {
+      "name": "total_square_sum",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "total_square_sum.bin",
+        "dtype": "float16",
+        "shape": [
+         1,
+         16
+        ],
+        "bytes": 32,
+        "sha256": "48091e2b0d69239c6dd192a4ec3cfd353c0c8602738a0b79bac47d0df275a4fb"
+       }
+      ]
+     },
+     {
+      "name": "sample_count",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "sample_count.bin",
+        "dtype": "int32",
+        "shape": [
+         1
+        ],
+        "bytes": 4,
+        "sha256": "bf5e8ffa51a9e748985800c1d3d7f1a2a6ae7435136593ca8d9637e3f87c699c"
+       }
+      ]
+     },
+     {
+      "name": "mean",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "mean.bin",
+        "dtype": "float16",
+        "shape": [
+         16
+        ],
+        "bytes": 32,
+        "sha256": "855a55358815f7eb951e7eed2f70548a5d9e34768041fae9ff50330a50c0054d"
+       }
+      ]
+     },
+     {
+      "name": "variance",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "variance.bin",
+        "dtype": "float16",
+        "shape": [
+         16
+        ],
+        "bytes": 32,
+        "sha256": "b2dd6bebacb78378330162789eae7964b82d379b6a5ebf67e2cf7226ee07ef13"
+       }
+      ]
+     }
+    ],
+    "outputs": [
+     {
+      "name": "batch_mean",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "batch_mean.bin",
+        "dtype": "float16",
+        "shape": [
+         16
+        ],
+        "bytes": 32,
+        "rtol": 0.001,
+        "atol": 0.001,
+        "tol": 0.001
+       }
+      ]
+     },
+     {
+      "name": "batch_invstd",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "batch_invstd.bin",
+        "dtype": "float16",
+        "shape": [
+         16
+        ],
+        "bytes": 32,
+        "rtol": 0.001,
+        "atol": 0.001,
+        "tol": 0.001
+       }
+      ]
+     },
+     {
+      "name": "new_mean",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "new_mean.bin",
+        "dtype": "float32",
+        "shape": [
+         16
+        ],
+        "bytes": 64,
+        "rtol": 0.0001,
+        "atol": 0.0001,
+        "tol": 0.0001
+       }
+      ]
+     },
+     {
+      "name": "new_variance",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "new_variance.bin",
+        "dtype": "float32",
+        "shape": [
+         16
+        ],
+        "bytes": 64,
+        "rtol": 0.0001,
+        "atol": 0.0001,
+        "tol": 0.0001
+       }
+      ]
+     }
+    ],
+    "attributes": {
+     "momentum": 0.1,
+     "eps": 1e-05
+    }
+   },
+   "4": {
+    "function": "impl",
+    "inputs": [
+     {
+      "name": "total_sum",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "total_sum.bin",
+        "dtype": "float32",
+        "shape": [
+         1,
+         16
+        ],
+        "bytes": 64,
+        "sha256": "d68553c33b9f6d5104fa137e4b0205ea65e0c20399083b44b36115ce8931966d"
+       }
+      ]
+     },
+     {
+      "name": "total_square_sum",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "total_square_sum.bin",
+        "dtype": "float32",
+        "shape": [
+         1,
+         16
+        ],
+        "bytes": 64,
+        "sha256": "f8fea969c0fdf9d10244f9877a547f0ebeb572189e5d7b0035fbd5e05d13ee60"
+       }
+      ]
+     },
+     {
+      "name": "sample_count",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "sample_count.bin",
+        "dtype": "int32",
+        "shape": [
+         1
+        ],
+        "bytes": 4,
+        "sha256": "bf5e8ffa51a9e748985800c1d3d7f1a2a6ae7435136593ca8d9637e3f87c699c"
+       }
+      ]
+     },
+     {
+      "name": "mean",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "mean.bin",
+        "dtype": "float32",
+        "shape": [
+         16
+        ],
+        "bytes": 64,
+        "sha256": "94e57a6e022d04d6558158c50dc0adf5835bb732c7f5035b81e7b2e59e29cfc9"
+       }
+      ]
+     },
+     {
+      "name": "variance",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "variance.bin",
+        "dtype": "float32",
+        "shape": [
+         16
+        ],
+        "bytes": 64,
+        "sha256": "0f2dc06e0f6dbdbf773597caa8cb2fd2e53d279cebbd259f74f9b332cc2210c2"
+       }
+      ]
+     }
+    ],
+    "outputs": [
+     {
+      "name": "batch_mean",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "batch_mean.bin",
+        "dtype": "float32",
+        "shape": [
+         16
+        ],
+        "bytes": 64,
+        "rtol": 0.0001,
+        "atol": 0.0001,
+        "tol": 0.0001
+       }
+      ]
+     },
+     {
+      "name": "batch_invstd",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "batch_invstd.bin",
+        "dtype": "float32",
+        "shape": [
+         16
+        ],
+        "bytes": 64,
+        "rtol": 0.0001,
+        "atol": 0.0001,
+        "tol": 0.0001
+       }
+      ]
+     },
+     {
+      "name": "new_mean",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "new_mean.bin",
+        "dtype": "float32",
+        "shape": [
+         16
+        ],
+        "bytes": 64,
+        "rtol": 0.0001,
+        "atol": 0.0001,
+        "tol": 0.0001
+       }
+      ]
+     },
+     {
+      "name": "new_variance",
+      "kind": "required",
+      "tensors": [
+       {
+        "file": "new_variance.bin",
+        "dtype": "float32",
+        "shape": [
+         16
+        ],
+        "bytes": 64,
+        "rtol": 0.0001,
+        "atol": 0.0001,
+        "tol": 0.0001
+       }
+      ]
+     }
+    ],
+    "attributes": {
+     "momentum": 0.1,
+     "eps": 1e-05
+    }
+   }
+  }
+ }
+}
