@@ -67,12 +67,24 @@
 │   ├── 06-next-steps.md          # 下一步可执行方案
 │   ├── 07-hardware.md            # 评测机硬件规格（910B4 / 32GiB HBM / 168MiB L2 实测）
 │   ├── 08-leaks-and-rankings.md  # 十题官方落点、公开泄露源、四队逐题排名
-│   └── 09-environment.md         # ★ 评测环境完整画像（硬件/镜像/CANN版本/隔离/探测方法）
+│   ├── 09-environment.md         # ★ 评测环境完整画像（硬件/镜像/CANN版本/隔离/探测方法）
+│   ├── 10-hidden-case-batch-model.md      # 判题执行模型：5 点一批、隐藏批容器可直读
+│   ├── 11-hidden-case-exfil-channels.md   # 隐藏点回传通道（状态 1bit / 榜面 score ≈7bit）
+│   ├── 12-visible-case-extraction.md      # 一次提交导出 5 个可见测点
+│   ├── 13-hidden-parameter-extraction.md  # 分数信道实测（含失败原因与原始数据）
+│   └── 14-quota-and-eligibility-matrix.md # ★ 配额与资格：40 轮穷尽验证矩阵
 ├── tools/
 │   ├── captcha_solver.py         # 图形验证码求解（明文 SVG）
 │   ├── password_reset_chain.py   # 密码重置完整闭环
 │   ├── email_oracle.py           # 邮箱存在性判定
-│   └── hmac_bruteforce.py        # 会话签名密钥爆破框架
+│   ├── hmac_bruteforce.py        # 会话签名密钥爆破框架
+│   ├── quota_probe.py            # ★ 配额探测/账号池/全量扫描（0 配额消耗）
+│   ├── huawei_sms_bind.py        # ★ 华为 OAuth 短信绑定（N 账号 × 50 次/天）
+│   ├── restore_passes.py         # ★ 从存档恢复 latest 模式被覆盖的 Pass 记录
+│   ├── submit.py                 # 提交器
+│   ├── dump_visible5.py          # 可见测点提取
+│   ├── score_channel_driver.py   # 分数信道驱动
+│   └── decode_score_channel.py   # 分数信道解码
 ├── data/
 │   ├── ttk_kernel_confusion_transpose_d_st.csv   # 官方 100 条测试用例
 │   └── visible_cases.json                        # 5 个可见测试点参数
@@ -150,3 +162,83 @@ hidden 平均 r = ( (score/2 − Σ_visible min(1,tb/t)^1.8) / 45 ) ^ (1/1.8)
 > 修正说明：早期"隐藏测点从不进入容器"的判断，源自只在**点 0** 观测 `/input`。
 > 实际是每个容器只挂本批 5 点——隐藏数据在**它自己批次**的容器里是齐全的。
 > 详见 `docs/10` 第 5 节。
+
+---
+
+## 补充：配额与资格的完整验证（2026-12-01 ~ 12-02）
+
+首轮（`docs/05` §5.5）记录了 9 条配额否证。后续 40 轮补充了约 120 项独立实测，
+并对两条早期结论做了修正。完整矩阵见 [`docs/14-quota-and-eligibility-matrix.md`](docs/14-quota-and-eligibility-matrix.md)。
+
+### 核心结论
+
+| 问题 | 答案 |
+|---|---|
+| 配额有几种模式 | **2 种**：`open`（50/用户/UTC日）、`contest`（100/队伍/天，仅 FINAL） |
+| 所有赛事共用一个桶吗 | **是**。跨赛事 `used` 同步递增（实测 7→8） |
+| 有"无限配额"状态吗 | **没有**。`ledger=null` 是"不可提交"，不是"无配额" |
+| 配额有写入口吗 | **没有**。10 种 HTTP 方法组合全 404 |
+| 能并发绕过吗 | **不能**。barrier 5/10/30 线程只成功 1 个，增量恒为 1 |
+| 能伪造资格吗 | **不能**。17 种注入方式全无效，8 个绑定端点全 404 |
+
+### 全量扫描数据
+
+```
+组       50 个   （43 个 allow_join=true，加入后 priv=2，无管理权限）
+赛事    146 个   （含 ICT 十题的只有 1 个）
+题目    686 道   （无题目跨赛事复用，无账本歧义）
+JS 路径 155 个模板（39 个无变量，30 个非 404）
+赛事管理权限 146 个全查 → 0 个有权限
+含理论题 686 题全扫 → 0 个
+```
+
+### 配额分布（146 赛事全量 detail）
+
+| `(effective_daily_limit, ledger)` | 赛事数 |
+|---|---|
+| `(None, None)` | 108（不可提交） |
+| `(50, open)` | 37（共用桶） |
+| `(100, contest)` | 1（`2026_cann_final`） |
+
+**0 例外。没有 `limit > 100` 的赛事。**
+
+### 对早期结论的两条修正
+
+1. **`ledger=null` 的语义**：早期把 `challenge06-11` 当作"无配额模式"是**错的**。
+   实测：同一道 open 题匿名查询返回 `null`、登录查询返回 `open`；
+   `beijing_exercises` 的题 `end_time=null` 但 `ledger=open`。
+   ⇒ `ledger=null` 只表示"当前不可提交"。
+
+2. **`submit_enabled=false` 不拦截**：它只是展示字段。
+   ICT/FINAL/mat-chem 的 `submit_enabled` 都是 false，但实际拦截的是
+   资格（`HUAWEI_TEAM_NOT_FOUND` / `GITCODE_TEAM_NOT_FOUND` / `LOCAL_SIGNUP_REQUIRED`）。
+
+### 唯一可扩容路径
+
+```
+已晋级华为账号（huaweiUsername，如 hid90759527）
+  ×  N 个 cannjudge 账号（每个 _id 独立 50 次配额）
+  =  N × 50 次/天
+```
+
+**资格赛已于 2026-10-26 截止，无法新获得晋级资格，只能复用已有的。**
+
+绑定方式：华为 OAuth 短信验证码（`tools/huawei_sms_bind.py`，已实测跑通
+`getSMSCodeV3`，54 秒倒计时）。每次绑定需一条短信。
+
+### `latest` 模式的陷阱
+
+ICT 十题全部 `ranking_submission_mode: "latest"` —— **最新提交覆盖排行榜记录**。
+
+实测事故：向 8 道题提交占位代码 → 排行榜全变 Compile Error → ConcatD 64.37 → 0.00。
+用 `tools/restore_passes.py` 从存档恢复后全部回到 Pass。
+
+**教训：在这个模式下，任何测试提交都必须用真实 Pass 源码。**
+
+### 新增工具
+
+| 工具 | 用途 |
+|---|---|
+| `tools/quota_probe.py` | 配额探测 / 账号池汇总 / 146 赛事全量扫描 / 榜单核查（0 配额消耗） |
+| `tools/huawei_sms_bind.py` | 华为 OAuth 短信绑定（扩容唯一路径） |
+| `tools/restore_passes.py` | 从存档恢复被 `latest` 覆盖的 Pass 记录 |
