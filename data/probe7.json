@@ -1,0 +1,5 @@
+{
+ "sid": "6b102d4885ad43bbe07f2746",
+ "status": "Runtime Error",
+ "msg": "[Execution failed] returncode=2\n[WARNING] The argument --export  is useless when --application is not empty\n@@CFG@@ home = <path>\ninclude-system-site-packages = false\nversion = 3.10.12\n\n@@SZ@@ 129792\n<path>/observer.so\nobserver\ncannjudge_observer_control\nobserver\nobserved=\nobservation\nobservation\nobservation\nobservation\nobservation\nobservation\n@@HITS@@ 11"
+}

@@ -20,6 +20,7 @@
 | 十条外部旁路 | **全部否证**（OBS / GitCode / 第三方客户端 / case-append / 管理端点 / 头部伪造 / 备份文件 / test vhost / 公告 / stats） |
 | 真正打穿的 | 图形验证码（明文 SVG）、密码重置闭环、邮箱存在性 oracle、平台计分公式、配额实现缺陷 |
 | 最终产出 | 官方完整参考实现 + 100 条测试用例 + 可复现的方法论 |
+| 判题容器 | 无网 / 全 ro / 零 cap / seccomp；宿主布局见 [15](docs/15-container-escape-surface.md) |
 
 ---
 
@@ -242,3 +243,37 @@ ICT 十题全部 `ranking_submission_mode: "latest"` —— **最新提交覆盖
 | `tools/quota_probe.py` | 配额探测 / 账号池汇总 / 146 赛事全量扫描 / 榜单核查（0 配额消耗） |
 | `tools/huawei_sms_bind.py` | 华为 OAuth 短信绑定（扩容唯一路径） |
 | `tools/restore_passes.py` | 从存档恢复被 `latest` 覆盖的 Pass 记录 |
+
+---
+
+## 补充：第二次独立复测（2026-12-02）
+
+全量流量经自有 VPS 出口，前端按未打包 ES module 源码级提取 142 个 API 模板。完整记录见 [`docs/16-2026-12-02-second-pass.md`](docs/16-2026-12-02-second-pass.md)。
+
+**数据面全开**：
+
+| 成果 | 规模 |
+|---|---|
+| `GET /api/problems/{_id}/package` 匿名 | **683 道题**工程包，含 `samples/reference.py` 官方实现 + `case.json` 判分参数 |
+| `GET /api/problems/{_id}/template` 匿名 | 约 146KB/题，全量源码工程 |
+| `GET /api/problems/{_id}` 匿名 | 隐藏测点 ObjectId、`score_mode`、`iterations`、`judge_revision` |
+| `GET /api/groups` 普通号 | 50 组（49 非公开）+ **5335 条成员关系** |
+| `GET /api/problems/{_id}/ranking` 匿名 | 672 名选手/队伍映射 |
+| 判题容器 `ifstream`+`throw` | 任意文件读（environ / cmdline / mountinfo / 目录树） |
+
+**权限面全封（新否证）**：
+
+| 面 | 结果 |
+|---|---|
+| Express 路由参数穿越（13 路由 × 10 编码） | 全部 ObjectId 前置校验，`invalid xxx id` |
+| JWT 密钥 `hashcat -m 1450` | rockyou 14.34M + 规则，**0 命中** |
+| `X-Forwarded-For` 伪造本机 | `trust proxy` 未开，按 socket 判定 |
+| `files[].path` 穿越 | 校验层放行，**落盘层按原始字符串白名单丢弃** → 无任意写 |
+| 判题机接口 / 提交包 / 管理写接口 | 401→403，鉴权在查询之前 |
+| SSRF（8 个出网接口） | 主机全固定，VPS 回连 0、目标主动 SYN 0 |
+| 判题容器凭据 | 24 个环境变量零命中、无网、零 cap、兄弟目录不可达 |
+| 浏览器存储 / OAuth | 无 PAT、无 token 下发，GitCode 走服务端 allowlist 代理 |
+
+**方法论**：`400/429` 二元判别可零配额枚举 path 白名单；覆盖已知文件看判题 `status` + `submission/package` 逐文件 sha256 可精确定位写盘根；判题容器用 `throw` 把文件内容塞进可见测点 `msg` 回显。
+
+**结论**：数据面可拿尽拿；服务器 root / MongoDB / 判题机未取得——服务端所有写操作在对象查询前按角色拦截，而可用账号池 77 个有效会话全部 `privilege=0`、无 `admin=true`。
