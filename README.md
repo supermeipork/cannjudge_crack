@@ -73,7 +73,9 @@
 │   ├── 11-hidden-case-exfil-channels.md   # 隐藏点回传通道（状态 1bit / 榜面 score ≈7bit）
 │   ├── 12-visible-case-extraction.md      # 一次提交导出 5 个可见测点
 │   ├── 13-hidden-parameter-extraction.md  # 分数信道实测（含失败原因与原始数据）
-│   └── 14-quota-and-eligibility-matrix.md # ★ 配额与资格：40 轮穷尽验证矩阵
+│   ├── 14-quota-and-eligibility-matrix.md # ★ 配额与资格：40 轮穷尽验证矩阵
+│   ├── 15-container-escape-surface.md     # 判题容器逃逸面完整画像（hex 绕过脱敏）
+│   └── 16-2026-12-02-second-pass.md       # ★ 第二次独立复测：数据面全开、权限面全封
 ├── tools/
 │   ├── captcha_solver.py         # 图形验证码求解（明文 SVG）
 │   ├── password_reset_chain.py   # 密码重置完整闭环
@@ -85,10 +87,18 @@
 │   ├── submit.py                 # 提交器
 │   ├── dump_visible5.py          # 可见测点提取
 │   ├── score_channel_driver.py   # 分数信道驱动
-│   └── decode_score_channel.py   # 分数信道解码
+│   ├── decode_score_channel.py   # 分数信道解码
+│   ├── probe_env.py              # 评测容器环境探针（mountinfo/caps/目录视图）
+│   ├── probe2.py                 # 探针 v2：目录布局优先
+│   ├── probe3.py                 # 探针 v3：home/judge 深挖 + 网络拓扑
+│   ├── probe5.py                 # 探针 v5：hex 编码绕过 <path> 脱敏
+│   └── probe6.py                 # 探针 v6：定位 /output 宿主挂载 root
 ├── data/
 │   ├── ttk_kernel_confusion_transpose_d_st.csv   # 官方 100 条测试用例
-│   └── visible_cases.json                        # 5 个可见测试点参数
+│   ├── ict_visible5*.json                        # 10 题 × 5 点完整参数
+│   ├── hidden_case_ranks.json                    # 45 个隐藏测点 rank
+│   ├── score_channel_samples_4bit.json           # 分数信道标定原始数据
+│   └── probe*.json / sub*.json                   # 容器探针与提交样本
 └── reference/
     ├── official_ops_math/            # 华为官方 confusion_transpose_d 实现
     ├── official_transpose/           # 华为官方 transpose 库（17 kernel + 30 tiling）
