@@ -77,7 +77,8 @@
 │   ├── 15-container-escape-surface.md     # 判题容器逃逸面完整画像（hex 绕过脱敏）
 │   ├── 16-2026-12-02-second-pass.md       # ★ 第二次独立复测：数据面全开、权限面全封
 │   ├── 17-local-replica-50cases.md        # ★ 50 点本地复刻环境（参数+流程+差距清单）
-│   └── 18-runner-and-observer-reverse.md  # ★ 判题二进制逆向（runner/observer 全量 strings）
+│   ├── 18-runner-and-observer-reverse.md  # ★ 判题二进制逆向（runner/observer 全量 strings）
+│   └── 19-hardware-and-software-baseline.md # ★ 硬件/软件基线（复刻必对齐的 6 个数字 + 版本矩阵）
 ├── tools/
 │   ├── captcha_solver.py         # 图形验证码求解（明文 SVG）
 │   ├── password_reset_chain.py   # 密码重置完整闭环
@@ -100,7 +101,8 @@
 │   ├── gen_cases.py              # ★ 生成 50 组输入 + golden（约 18MB）
 │   ├── judge_local.py            # ★ 本地判题器（10批×5点串行 + 容差 + 计分）
 │   ├── mkprobe.py                # ★ 判题容器探针生成器（9 模块，int[] 拼路径绕脱敏）
-│   └── sub_judge.py              # ★ 探针提交 + 轮询 + b64 解码
+│   ├── sub_judge.py              # ★ 探针提交 + 轮询 + b64 解码
+│   └── check_hardware.sh         # ★ 硬件/软件自检（逐项比对判题机基线）
 ├── data/
 │   ├── ttk_kernel_confusion_transpose_d_st.csv   # 官方 100 条测试用例
 │   ├── cases50.json                              # ★ ConfusionTransposeD 50 点完整参数（10 字段）
@@ -417,4 +419,73 @@ uid 1001 / 零 capability / NoNewPrivs=1 / seccomp 9 层（拦 fork|clone|execve
 
 **seccomp 拦 `fork`/`execve`** ⇒ 不能用 `popen`/`system`；目录列举用 `opendir`/`readdir`，
 输出靠 `throw` 回带（`printf`/`cout` 在禁用词表里）。
+
+---
+
+## 补充：硬件与软件基线（复刻判题机必对齐）
+
+完整清单：[`docs/19-hardware-and-software-baseline.md`](docs/19-hardware-and-software-baseline.md)
+自检脚本：`bash tools/check_hardware.sh`
+
+### 六个必须对上的硬件数字
+
+| 项 | 值 | 为什么 |
+|---|---|---|
+| 型号 | **Ascend 910B4** | 其他型号核数/L2 不同 |
+| AIC | **20** | tiling 分核策略 |
+| AIV | **40** | `GetBlockIdx` 上限 40 |
+| HBM | **32 GiB** | 最大可分配 |
+| L2 | **168 MiB** | 大 shape 能否整块走 L2 |
+| UB | **192 KiB** | 单次搬入上限 |
+
+**L2 的坑**：外部资料常写 910B4 是 96 MiB，**实测 168 MiB**。
+按 96 估会过早切小 tile，耗时对不上。
+
+### 软件版本矩阵
+
+| 组件 | 值 |
+|---|---|
+| OS | Ubuntu 22.04.4 LTS（jammy） |
+| CANN | **9.1.0**（ICT 十题统一，编译+运行） |
+| Driver | **25.5.1**（`V100R001C23SPC006B220`） |
+| ascendhal | 7.35.23 |
+| MindStudio | 26.1.0 |
+| 内核 | 5.15.0-91-generic |
+
+**两个坑**：
+
+1. `/home/judge/Ascend/` 下同时有 `cann-9.0.0` 和 `cann-9.1.0`。
+   判定依据是 `/proc/*/environ` 的 `ASCEND_HOME_PATH`，不是目录列表。
+2. `ASCEND_OPP_PATH` 指向 **9.0.0** 而非 9.1.0（平台实际配置，复刻时照抄）。
+
+### 线程数必须压到 1
+
+```
+OMP_NUM_THREADS=1   MKL_NUM_THREADS=1   OPENBLAS_NUM_THREADS=1
+TF_NUM_INTEROP_THREADS=1   TF_NUM_INTRAOP_THREADS=1   PYTHONHASHSEED=0
+```
+
+平台 host 侧是单线程跑的。不压线程数，host 侧耗时会和平台不同。
+
+### 宿主资源
+
+```
+内存     1.47 TiB (MemTotal: 1,579,637,336 kB)
+CPU      容器内 24 核 / 宿主 192 vCPU (Cpus_allowed_list: 0-191)
+磁盘     /dev/sda2 rootfs, /dev/sdb 数据
+```
+
+### 一个反直觉的事实
+
+容器内**没有设备节点透传**：
+
+```
+/usr/local/Ascend/driver/device_count  -> ENOENT
+/sys/class/devdrv_manager/version      -> ENOENT
+```
+
+`GetCoreNumAiv()=40` 是 runner 通过 **tiling 上下文下发**的，不是从 sysfs 现查。
+
+⇒ tiling 里读 `GetCoreNumAiv()` 是对的；但不要指望读 sysfs 判断型号，
+型号只能靠 `platform_config/*.ini` 的字段反推。
 
