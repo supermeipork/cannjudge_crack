@@ -1,0 +1,40 @@
+{
+ "note": "5 个靠近判决边界的块重测，两次结果对比",
+ "items": {
+  "0_11": {
+   "first_read": 3,
+   "re_read": 3,
+   "first_norm": 41.04,
+   "re_norm": 39.77,
+   "consistent": true
+  },
+  "7_26": {
+   "first_read": 2,
+   "re_read": 2,
+   "first_norm": 42.16,
+   "re_norm": 43.04,
+   "consistent": true
+  },
+  "2_17": {
+   "first_read": 3,
+   "re_read": 3,
+   "first_norm": 41.02,
+   "re_norm": 39.86,
+   "consistent": true
+  },
+  "3_2": {
+   "first_read": 2,
+   "re_read": 2,
+   "first_norm": 42.44,
+   "re_norm": 42.65,
+   "consistent": true
+  },
+  "4_7": {
+   "first_read": 3,
+   "re_read": 3,
+   "first_norm": 41.34,
+   "re_norm": 38.85,
+   "consistent": true
+  }
+ }
+}

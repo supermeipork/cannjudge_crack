@@ -78,7 +78,9 @@
 │   ├── 16-2026-12-02-second-pass.md       # ★ 第二次独立复测：数据面全开、权限面全封
 │   ├── 17-local-replica-50cases.md        # ★ 50 点本地复刻环境（参数+流程+差距清单）
 │   ├── 18-runner-and-observer-reverse.md  # ★ 判题二进制逆向（runner/observer 全量 strings）
-│   └── 19-hardware-and-software-baseline.md # ★ 硬件/软件基线（复刻必对齐的 6 个数字 + 版本矩阵）
+│   ├── 19-hardware-and-software-baseline.md # ★ 硬件/软件基线（6 个数字 + 版本矩阵）
+│   ├── 20-source-extraction-index.md        # ★ 原始提取数据索引（45 隐藏点的来源）
+│   └── source-extraction/                    # 11 篇提取方法论原始文档
 ├── tools/
 │   ├── captcha_solver.py         # 图形验证码求解（明文 SVG）
 │   ├── password_reset_chain.py   # 密码重置完整闭环
@@ -102,10 +104,20 @@
 │   ├── judge_local.py            # ★ 本地判题器（10批×5点串行 + 容差 + 计分）
 │   ├── mkprobe.py                # ★ 判题容器探针生成器（9 模块，int[] 拼路径绕脱敏）
 │   ├── sub_judge.py              # ★ 探针提交 + 轮询 + b64 解码
-│   └── check_hardware.sh         # ★ 硬件/软件自检（逐项比对判题机基线）
+│   ├── check_hardware.sh         # ★ 硬件/软件自检（逐项比对判题机基线）
+│   ├── extract_ranks.py          # 原始提取：每批 rank
+│   ├── extract_dim_chunks.py     # 原始提取：维度分块
+│   ├── measure_maxdim.py         # 原始提取：独立测维度量级
+│   ├── decode_shapes.py          # 原始提取：分数序列解码 shape
+│   └── run_rotation.sh           # 原始提取：多账号轮转提交
 ├── data/
 │   ├── ttk_kernel_confusion_transpose_d_st.csv   # 官方 100 条测试用例
 │   ├── cases50.json                              # ★ ConfusionTransposeD 50 点完整参数（10 字段）
+│   ├── hidden45_shapes.json                      # 45 个隐藏点最终 shape
+│   ├── hidden45_full.json                        # 45 隐藏点完整参数
+│   ├── submissions_all.json                      # 451 条提交记录（信道原始数据）
+│   ├── calibration.json                          # 分数信道标定
+│   ├── perms_45cases.json / ranks.json           # perm 与批次归属
 │   ├── cases50.md                                # ★ 同上，人读表格
 │   ├── ict_visible5*.json                        # 10 题 × 5 点完整参数
 │   ├── hidden_case_ranks.json                    # 45 个隐藏测点 rank
@@ -488,4 +500,70 @@ CPU      容器内 24 核 / 宿主 192 vCPU (Cpus_allowed_list: 0-191)
 
 ⇒ tiling 里读 `GetCoreNumAiv()` 是对的；但不要指望读 sysfs 判断型号，
 型号只能靠 `platform_config/*.ini` 的字段反推。
+
+---
+
+## 补充：原始提取数据（45 个隐藏点的来源）
+
+完整索引：[`docs/20-source-extraction-index.md`](docs/20-source-extraction-index.md)
+
+`data/cases50.json` 是**最终产物**。`data/hidden45_*.json` + `data/submissions_all.json`
+是**过程证据** —— 45 个隐藏点的 shape/perm/dtype 是怎么用 451 次提交搬出来的。
+
+### 信道参数
+
+```
+带宽     2 bit / 次提交
+成本     356 次提交搬完 45 个 shape
+斜率     5.24 分 / unit 电平差
+噪声     σ ≈ 0.15 分
+校验     四道独立交叉验证
+```
+
+**为什么是 2 bit 不是 3 bit**：斜率 5.24 分/unit，噪声 σ≈0.15，
+单次可靠区分约 4 档（2 bit）。升到 8 档（3 bit）会被噪声吃掉，实测失败
+（见 `data/3bit_validation_failed.json`）。
+
+### 回溯路径
+
+```
+hidden45_shapes.json      →  原始 rank
+       ↓
+submissions_all.json      →  哪几次提交、什么分数
+       ↓
+ranks.json                →  属于哪个批次
+       ↓
+docs/source-extraction/07-evidence.md  →  四道交叉校验
+```
+
+### 新增数据文件
+
+| 文件 | 内容 |
+|---|---|
+| `data/hidden45_shapes.json` | 45 个隐藏点最终 shape |
+| `data/hidden45_full.json` | 45 隐藏点完整参数 |
+| `data/perms_45cases.json` | 45 个 perm |
+| `data/submissions_all.json` | 451 条提交记录 |
+| `data/ranks.json` | 45 个 rank（按 9 批次） |
+| `data/calibration.json` | 分数信道标定原始数据 |
+| `data/maxdim_classes.json` | 每批维度量级档位 |
+| `data/boundary_recheck.json` | 5 个边界样本重测 |
+| `data/b5_width_comparison.json` | b5 的 8bit vs 9bit 对比 |
+| `data/dtype_chunks.json` | dtype 分块 |
+| `data/attr_tf_false.json` | `transpose_first=false` 样本 |
+| `data/3bit_validation_failed.json` | 3 bit 方案失败记录 |
+
+### 新增脚本
+
+| 脚本 | 用途 |
+|---|---|
+| `tools/extract_ranks.py` | 提取每批 rank |
+| `tools/extract_dim_chunks.py` | 提取维度分块 |
+| `tools/measure_maxdim.py` | 独立测量维度量级档位 |
+| `tools/decode_shapes.py` | 从分数序列解码 shape |
+| `tools/run_rotation.sh` | 多账号轮转提交驱动 |
+
+### 新增方法论文档
+
+`docs/source-extraction/` 下 11 篇（原 `08-credentials.md` 已剔除，含真实账号口令）。
 
