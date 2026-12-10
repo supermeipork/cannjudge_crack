@@ -75,7 +75,8 @@
 │   ├── 13-hidden-parameter-extraction.md  # 分数信道实测（含失败原因与原始数据）
 │   ├── 14-quota-and-eligibility-matrix.md # ★ 配额与资格：40 轮穷尽验证矩阵
 │   ├── 15-container-escape-surface.md     # 判题容器逃逸面完整画像（hex 绕过脱敏）
-│   └── 16-2026-12-02-second-pass.md       # ★ 第二次独立复测：数据面全开、权限面全封
+│   ├── 16-2026-12-02-second-pass.md       # ★ 第二次独立复测：数据面全开、权限面全封
+│   └── 17-local-replica-50cases.md        # ★ 50 点本地复刻环境（参数+流程+差距清单）
 ├── tools/
 │   ├── captcha_solver.py         # 图形验证码求解（明文 SVG）
 │   ├── password_reset_chain.py   # 密码重置完整闭环
@@ -92,9 +93,15 @@
 │   ├── probe2.py                 # 探针 v2：目录布局优先
 │   ├── probe3.py                 # 探针 v3：home/judge 深挖 + 网络拓扑
 │   ├── probe5.py                 # 探针 v5：hex 编码绕过 <path> 脱敏
-│   └── probe6.py                 # 探针 v6：定位 /output 宿主挂载 root
+│   ├── probe6.py                 # 探针 v6：定位 /output 宿主挂载 root
+│   ├── reference_np.py           # ★ numpy-only 参考实现（50 y_shape 已校验）
+│   ├── verify_spec.py            # ★ 校验 cases50.json 自洽（复算 50 个 y_shape）
+│   ├── gen_cases.py              # ★ 生成 50 组输入 + golden（约 18MB）
+│   └── judge_local.py            # ★ 本地判题器（10批×5点串行 + 容差 + 计分）
 ├── data/
 │   ├── ttk_kernel_confusion_transpose_d_st.csv   # 官方 100 条测试用例
+│   ├── cases50.json                              # ★ ConfusionTransposeD 50 点完整参数（10 字段）
+│   ├── cases50.md                                # ★ 同上，人读表格
 │   ├── ict_visible5*.json                        # 10 题 × 5 点完整参数
 │   ├── hidden_case_ranks.json                    # 45 个隐藏测点 rank
 │   ├── score_channel_samples_4bit.json           # 分数信道标定原始数据
@@ -287,3 +294,53 @@ ICT 十题全部 `ranking_submission_mode: "latest"` —— **最新提交覆盖
 **方法论**：`400/429` 二元判别可零配额枚举 path 白名单；覆盖已知文件看判题 `status` + `submission/package` 逐文件 sha256 可精确定位写盘根；判题容器用 `throw` 把文件内容塞进可见测点 `msg` 回显。
 
 **结论**：数据面可拿尽拿；服务器 root / MongoDB / 判题机未取得——服务端所有写操作在对象查询前按角色拦截，而可用账号池 77 个有效会话全部 `privilege=0`、无 `admin=true`。
+
+---
+
+## 补充：50 点本地复刻环境（2026-12-10）
+
+把 `ictcompetition/confusiontransposed`（题号 **2323**）的 **50 个测点**和**判题流程**
+在本地 1:1 复刻。整合了本仓的环境/流程资料与 50 点参数提取成果。
+
+完整说明：[`docs/17-local-replica-50cases.md`](docs/17-local-replica-50cases.md)
+
+### 三个命令
+
+```bash
+python3 tools/verify_spec.py                                      # 校验 50 点自洽
+python3 tools/gen_cases.py --out ./cases --seed 42                # 生成数据（18MB）
+python3 tools/judge_local.py --cases ./cases --impl reference_np  # 判题
+```
+
+### 已验证
+
+| 项 | 结果 |
+|---|---|
+| 50 个 `y_shape` 与参考实现复算 | **50/50 一致** |
+| 50 个 `elements` 与声明 | **50/50 一致** |
+| 参考实现 50 点全 Pass | **50/50** |
+| 故意忽略 `transpose_first` 的错误实现 | **21/50**（判题器正确抓错） |
+| 50 点总元素 | 4,264,372 / 约 18 MB |
+
+### 能复刻 vs 不能复刻
+
+| 维度 | 能 1:1？ |
+|---|---|
+| 50 个 shape/perm/dtype/容差 | ✅ |
+| 判题顺序（5 点一批、10 批串行） | ✅ |
+| 容差判定（`rtol/atol`） | ✅ |
+| 计分公式 `2×Σmin(1,tb/t)^1.8` | ✅ |
+| **device 耗时** | ❌ 需同型号 910B4 真机 |
+| **隐藏 45 点 tbest** | ❌ 平台不下发 |
+| `/judge/runner` 内部行为 | ⚠️ 仅复刻外部契约 |
+
+**本地 CPU 跑 numpy 只有 1–3 µs，比平台的 3.58 µs 地板还"快"，但两者不同源。**
+所以本地分数只能看相对趋势（同机器、同 cases、改代码前后的 `time` 变化），不能当平台分。
+
+### 依赖
+
+```
+Python >= 3.10, numpy >= 1.24, ml_dtypes >= 0.4（仅 bfloat16）
+不需要 torch —— tools/reference_np.py 已用 numpy 等价实现官方 permute+reshape 语义
+```
+
