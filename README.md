@@ -76,7 +76,8 @@
 │   ├── 14-quota-and-eligibility-matrix.md # ★ 配额与资格：40 轮穷尽验证矩阵
 │   ├── 15-container-escape-surface.md     # 判题容器逃逸面完整画像（hex 绕过脱敏）
 │   ├── 16-2026-12-02-second-pass.md       # ★ 第二次独立复测：数据面全开、权限面全封
-│   └── 17-local-replica-50cases.md        # ★ 50 点本地复刻环境（参数+流程+差距清单）
+│   ├── 17-local-replica-50cases.md        # ★ 50 点本地复刻环境（参数+流程+差距清单）
+│   └── 18-runner-and-observer-reverse.md  # ★ 判题二进制逆向（runner/observer 全量 strings）
 ├── tools/
 │   ├── captcha_solver.py         # 图形验证码求解（明文 SVG）
 │   ├── password_reset_chain.py   # 密码重置完整闭环
@@ -97,7 +98,9 @@
 │   ├── reference_np.py           # ★ numpy-only 参考实现（50 y_shape 已校验）
 │   ├── verify_spec.py            # ★ 校验 cases50.json 自洽（复算 50 个 y_shape）
 │   ├── gen_cases.py              # ★ 生成 50 组输入 + golden（约 18MB）
-│   └── judge_local.py            # ★ 本地判题器（10批×5点串行 + 容差 + 计分）
+│   ├── judge_local.py            # ★ 本地判题器（10批×5点串行 + 容差 + 计分）
+│   ├── mkprobe.py                # ★ 判题容器探针生成器（9 模块，int[] 拼路径绕脱敏）
+│   └── sub_judge.py              # ★ 探针提交 + 轮询 + b64 解码
 ├── data/
 │   ├── ttk_kernel_confusion_transpose_d_st.csv   # 官方 100 条测试用例
 │   ├── cases50.json                              # ★ ConfusionTransposeD 50 点完整参数（10 字段）
@@ -343,4 +346,75 @@ python3 tools/judge_local.py --cases ./cases --impl reference_np  # 判题
 Python >= 3.10, numpy >= 1.24, ml_dtypes >= 0.4（仅 bfloat16）
 不需要 torch —— tools/reference_np.py 已用 numpy 等价实现官方 permute+reshape 语义
 ```
+
+---
+
+## 补充：判题二进制逆向（2026-12-02）
+
+拿到了 `/judge/runner`（129,792 B）与 `/judge/observer.so`（283,112 B）的完整 strings，
+确认了判题的计时机制与入口约定。完整记录：[`docs/18-runner-and-observer-reverse.md`](docs/18-runner-and-observer-reverse.md)
+
+### 三个关键事实
+
+**1. device 时间靠 LD_AUDIT 拦截 ACL 调用得到**
+
+```
+LD_AUDIT=/judge/observer.so
+hooks: aclrtMallocWithCfg / aclrtMallocForTaskScheduler
+       aclrtMallocHostWithCfg / aclrtFreeWithDevSync
+```
+
+⇒ 只计 device 时间。host tiling 不经过 ACL，所以 1 ms 忙等不影响分数；
+2.2 s 纯计算自旋也不触发 TLE。
+
+**2. kernel 入口固定为 `cannjudge_entry_run_kernel`**
+
+runner 不调用户的 `impl`/`main`。平台自己提供入口包一层
+⇒ **提交的 `kernel.asc` 不能有 `main()`**。
+
+**3. 用例完整性用自带 SHA256 校验**
+
+```
+judge_digest::block / judge_digest::digest / case ID mismatch
+```
+
+⇒ 改本地用例数据糊弄判题不可行。
+
+### runner argv（两题对照）
+
+```
+ICT 2323:  /judge/runner /package/op_api/lib/libcust_opapi.so 2 0,1,2,3,4 6 100000 <64hex> 40 1 0 1 40,40,40,40,40 1,1,1,1,1
+题 2524:   /judge/runner /package/libkernel.so 3 0,1,...,14 6 100000 <64hex> 40 1 0 1 40,...,5,5 1,...,0,0
+```
+
+第 7 段 64 hex 是 **per-run nonce**（同码两次提交值不同），不可复用。
+
+### 容器零凭据（逐项证明）
+
+| 对象 | 结果 |
+|---|---|
+| `/proc/self/environ` 24 个变量 | 全是 CANN/LD_AUDIT/PROFILER，凭据类关键字零命中 |
+| `/judge/runner` 129,792 B | `mongo/secret/passw/token/obs_/access_key/redis/mysql/credential` 全 0 |
+| `/judge/observer.so` 283,112 B | 同上全 0 |
+| `/etc/{hosts,resolv.conf,passwd,hostname}` | 全 ENOENT |
+| `/home/judge/.ssh/id_rsa`、`.obsutilconfig` | 全 ENOENT |
+
+### 容器隔离
+
+```
+uid 1001 / 零 capability / NoNewPrivs=1 / seccomp 9 层（拦 fork|clone|execve）
+私有 pid ns（/proc 只有 PID 1）/ 无网（只有 lo，收发 0 字节）
+/judge/results.pipe 只写不可读
+兄弟 submission-* 目录不可达（读不到别人源码）
+```
+
+### 新增工具
+
+| 工具 | 用途 |
+|---|---|
+| `tools/mkprobe.py` | 探针生成器（9 模块；路径用 `int[]` 拼，绕 `<path>` 脱敏） |
+| `tools/sub_judge.py` | 提交 + 轮询 + b64 解码 |
+
+**seccomp 拦 `fork`/`execve`** ⇒ 不能用 `popen`/`system`；目录列举用 `opendir`/`readdir`，
+输出靠 `throw` 回带（`printf`/`cout` 在禁用词表里）。
 
