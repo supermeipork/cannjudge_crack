@@ -81,6 +81,10 @@
 │   ├── 19-hardware-and-software-baseline.md # ★ 硬件/软件基线（6 个数字 + 版本矩阵）
 │   ├── 20-source-extraction-index.md        # ★ 原始提取数据索引（45 隐藏点的来源）
 │   └── source-extraction/                    # 11 篇提取方法论原始文档
+├── mcp/                                       # ★ 提交接返 MCP 服务（agy/pi 双通道）
+│   ├── cannjudge_mcp/                         # 12 个模块，约 3300 行
+│   ├── tests/                                 # mock 49 项 + 真实数据 39 项 + live
+│   └── docs/{REVIEW,AGENT_INTERFACE}.md       # 深度 review + agent 接口契约
 ├── tools/
 │   ├── captcha_solver.py         # 图形验证码求解（明文 SVG）
 │   ├── password_reset_chain.py   # 密码重置完整闭环
