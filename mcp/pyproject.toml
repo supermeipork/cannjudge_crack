@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cannjudge-mcp"
+version = "1.0.0"
+description = "CANNJudge 提交/接返 MCP 服务：稳定提交、完整结果参数、面向 agy/pi 的接口"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "cannjudge-mcp" }]
+keywords = ["mcp", "cannjudge", "ascend", "operator", "judge"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Operating System :: POSIX :: Linux",
+]
+
+dependencies = [
+  "mcp>=2.0",
+  "starlette>=0.37",
+  "uvicorn>=0.30",
+]
+
+[project.optional-dependencies]
+dev = ["ruff>=0.6"]
+
+[project.scripts]
+cannjudge-mcp = "cannjudge_mcp.server:main"
+cannjudge-http = "cannjudge_mcp.httpapi:main"
+
+[tool.setuptools]
+packages = ["cannjudge_mcp"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
